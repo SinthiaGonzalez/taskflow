@@ -104,7 +104,7 @@ aside {
 
 main,
 aside {
-  padding: var(--espacio-l);
+  padding: var(--espacio-m);
   color: var(--color-tinta);
   background: var(--color-pergamino);
   border: var(--borde-oro);
@@ -219,9 +219,13 @@ aside h2 {
 
 .mision {
   --color-rareza: var(--rareza-comun);
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label eliminar"
+    "prioridad eliminar";
   align-items: center;
-  gap: var(--espacio-m);
+  gap: var(--espacio-xs) var(--espacio-m);
   padding: var(--espacio-s) var(--espacio-m);
   background: rgb(255 255 255 / 0.45);
   border: 1px solid var(--color-pergamino-oscuro);
@@ -242,8 +246,8 @@ aside h2 {
 }
 
 .mision-label {
+  grid-area: label;
   display: flex;
-  flex: 1;
   align-items: center;
   gap: var(--espacio-s);
   min-width: 0;
@@ -298,7 +302,10 @@ aside h2 {
 }
 
 .mision-prioridad {
-  flex-shrink: 0;
+  grid-area: prioridad;
+  justify-self: start;
+  /* Alineada con el título: ancho de la casilla + hueco */
+  margin-left: calc(1.5rem + var(--espacio-s));
   padding: 0.1rem var(--espacio-s);
   font-family: var(--fuente-titulos);
   font-size: 0.75rem;
@@ -311,8 +318,8 @@ aside h2 {
 }
 
 .mision-eliminar {
+  grid-area: eliminar;
   display: grid;
-  flex-shrink: 0;
   place-items: center;
   width: 2rem;
   height: 2rem;
@@ -328,9 +335,92 @@ aside h2 {
   border-color: currentColor;
 }
 
+/* --- Panel de estadísticas --- */
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-s);
+  margin: 0 0 var(--espacio-l);
+}
+
+.estadistica {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding: var(--espacio-s);
+  background: rgb(255 255 255 / 0.45);
+  border: 1px solid var(--color-pergamino-oscuro);
+  border-radius: var(--radio);
+}
+
+.estadistica dt {
+  font-size: 0.85rem;
+}
+
+.estadistica dd {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-marino);
+}
+
+/* --- Barra de progreso --- */
+.progreso-label {
+  display: block;
+  margin-bottom: var(--espacio-xs);
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  color: var(--color-marino);
+}
+
+.barra-progreso {
+  appearance: none;
+  width: 100%;
+  height: 1rem;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.6);
+  border: 2px solid var(--color-marino);
+  border-radius: 999px;
+}
+
+/* Chrome, Edge y Safari */
+.barra-progreso::-webkit-progress-bar {
+  background: transparent;
+}
+
+.barra-progreso::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--color-oro), var(--color-oro-claro));
+  border-radius: 999px;
+}
+
+/* Firefox */
+.barra-progreso::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--color-oro), var(--color-oro-claro));
+  border-radius: 999px;
+}
+
+.texto-progreso {
+  margin: var(--espacio-xs) 0 0;
+  font-style: italic;
+  text-align: center;
+}
+
 /* ==========================================================================
    5. RESPONSIVE — tablet y escritorio
    ========================================================================== */
+@media (min-width: 30rem) {
+  .mision {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "label prioridad eliminar";
+  }
+
+  .mision-prioridad {
+    margin-left: 0;
+  }
+}
+
 @media (min-width: 56rem) {
   body {
     grid-template-columns: 20rem minmax(0, 46rem);
@@ -338,5 +428,10 @@ aside h2 {
       "cabecera cabecera"
       "lateral principal";
     align-items: start;
+  }
+
+  main,
+  aside {
+    padding: var(--espacio-l);
   }
 }

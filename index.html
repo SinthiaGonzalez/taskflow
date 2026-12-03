@@ -58,24 +58,24 @@
     <aside aria-labelledby="titulo-estadisticas">
         <h2 id="titulo-estadisticas">Estadísticas</h2>
 
-        <dl>
-            <div>
+        <dl class="estadisticas">
+            <div class="estadistica">
                 <dt>Total</dt>
                 <dd id="stat-total">0</dd>
             </div>
-            <div>
+            <div class="estadistica">
                 <dt>Pendientes</dt>
                 <dd id="stat-pendientes">0</dd>
             </div>
-            <div>
+            <div class="estadistica">
                 <dt>Completadas</dt>
                 <dd id="stat-completadas">0</dd>
             </div>
         </dl>
 
-        <label for="barra-progreso">Progreso</label>
-        <progress id="barra-progreso" value="0" max="100">0%</progress>
-        <p id="texto-progreso" aria-live="polite">0% completado</p>
+        <label for="barra-progreso" class="progreso-label">Progreso</label>
+        <progress id="barra-progreso" class="barra-progreso" value="0" max="100">0%</progress>
+        <p id="texto-progreso" class="texto-progreso" aria-live="polite">0% completado</p>
     </aside>
     <template id="plantilla-mision">
         <li class="mision">
