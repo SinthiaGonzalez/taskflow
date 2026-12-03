@@ -1,0 +1,15 @@
+# Sistema operativo
+Thumbs.db
+.DS_Store
+
+# Editor
+.vscode/
+
+# Dependencias
+node_modules/
+
+# variables de entorno
+.env    
+
+# Logs
+logs
