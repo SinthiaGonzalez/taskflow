@@ -1,0 +1,437 @@
+/* ==========================================================================
+   1. VARIABLES — sistema de diseño
+   ========================================================================== */
+:root {
+  /* Colores principales */
+  --color-marino: #13234a;
+  --color-marino-oscuro: #0b1630;
+  --color-oro: #c9a33a;
+  --color-oro-claro: #e9cf7a;
+  --color-pergamino: #f2e4c2;
+  --color-pergamino-oscuro: #dcc797;
+  --color-tinta: #2e1f0f;
+  --color-plata: #b9c1cc;
+  --color-peligro: #9b1c1c;
+
+  /* Colores de rareza (prioridad) */
+  --rareza-comun: #8f8f8f;
+  --rareza-rara: #2f7fd8;
+  --rareza-epica: #9b4fd6;
+  --rareza-legendaria: #e07b1f;
+
+  /* Tipografías */
+  --fuente-titulos: "Cinzel", Georgia, serif;
+  --fuente-texto: "Crimson Pro", Georgia, serif;
+
+  /* Espaciados */
+  --espacio-xs: 0.25rem;
+  --espacio-s: 0.5rem;
+  --espacio-m: 1rem;
+  --espacio-l: 1.5rem;
+  --espacio-xl: 2.5rem;
+
+  /* Bordes y sombras */
+  --radio: 8px;
+  --borde-oro: 2px solid var(--color-oro);
+  --sombra: 0 4px 12px rgb(0 0 0 / 0.35);
+}
+
+/* ==========================================================================
+   2. BASE — estilos generales
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--fuente-texto);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--color-pergamino);
+  background: radial-gradient(circle at top, var(--color-marino), var(--color-marino-oscuro));
+}
+
+h1,
+h2 {
+  margin: 0 0 var(--espacio-m);
+  font-family: var(--fuente-titulos);
+  line-height: 1.2;
+  color: var(--color-oro);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-oro-claro);
+  outline-offset: 2px;
+}
+/* ==========================================================================
+   3. LAYOUT — distribución de la página
+   ========================================================================== */
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 40rem);
+  grid-template-areas:
+    "cabecera"
+    "principal"
+    "lateral";
+  justify-content: center;
+  align-content: start;
+  gap: var(--espacio-l);
+  padding: var(--espacio-l) var(--espacio-m);
+}
+
+header {
+  grid-area: cabecera;
+  text-align: center;
+}
+
+main {
+  grid-area: principal;
+}
+
+aside {
+  grid-area: lateral;
+}
+
+main,
+aside {
+  padding: var(--espacio-m);
+  color: var(--color-tinta);
+  background: var(--color-pergamino);
+  border: var(--borde-oro);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+main h2,
+aside h2 {
+  color: var(--color-marino);
+}
+
+/* ==========================================================================
+   4. COMPONENTES
+   ========================================================================== */
+
+/* --- Formulario de nueva misión --- */
+.form-mision {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--espacio-m);
+  margin-bottom: var(--espacio-xl);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs);
+}
+
+.campo-titulo {
+  flex: 1 1 16rem;
+}
+
+.campo label {
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  color: var(--color-marino);
+}
+
+.campo input,
+.campo select {
+  padding: var(--espacio-s) var(--espacio-m);
+  color: var(--color-tinta);
+  background: rgb(255 255 255 / 0.6);
+  border: 2px solid var(--color-pergamino-oscuro);
+  border-radius: var(--radio);
+}
+
+/* --- Botón dorado --- */
+.boton-oro {
+  padding: var(--espacio-s) var(--espacio-l);
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  color: var(--color-marino-oscuro);
+  background: linear-gradient(var(--color-oro-claro), var(--color-oro));
+  border: 2px solid var(--color-marino);
+  border-radius: var(--radio);
+  cursor: pointer;
+}
+
+.boton-oro:hover {
+  filter: brightness(1.1);
+}
+
+/* --- Filtros --- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-s);
+  margin-bottom: var(--espacio-l);
+}
+
+.filtro {
+  padding: var(--espacio-xs) var(--espacio-m);
+  font-family: var(--fuente-titulos);
+  font-size: 0.95rem;
+  color: var(--color-marino);
+  background: transparent;
+  border: 2px solid var(--color-marino);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filtro:hover {
+  background: rgb(19 35 74 / 0.1);
+}
+
+.filtro[aria-pressed="true"] {
+  color: var(--color-oro-claro);
+  background: var(--color-marino);
+}
+
+/* --- Estado vacío --- */
+.estado-vacio {
+  margin: var(--espacio-l) 0;
+  font-style: italic;
+  text-align: center;
+  color: rgb(46 31 15 / 0.75);
+}
+
+/* --- Lista de misiones --- */
+.lista-misiones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mision {
+  --color-rareza: var(--rareza-comun);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "label eliminar"
+    "prioridad eliminar";
+  align-items: center;
+  gap: var(--espacio-xs) var(--espacio-m);
+  padding: var(--espacio-s) var(--espacio-m);
+  background: rgb(255 255 255 / 0.45);
+  border: 1px solid var(--color-pergamino-oscuro);
+  border-left: 6px solid var(--color-rareza);
+  border-radius: var(--radio);
+}
+
+.mision[data-prioridad="2"] {
+  --color-rareza: var(--rareza-rara);
+}
+
+.mision[data-prioridad="3"] {
+  --color-rareza: var(--rareza-epica);
+}
+
+.mision[data-prioridad="4"] {
+  --color-rareza: var(--rareza-legendaria);
+}
+
+.mision-label {
+  grid-area: label;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-s);
+  min-width: 0;
+  cursor: pointer;
+}
+
+/* Checkbox real: invisible pero accesible (teclado y lector de pantalla) */
+.mision-check {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Casilla dibujada con CSS */
+.mision-casilla {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: rgb(255 255 255 / 0.7);
+  border: 2px solid var(--color-marino);
+  border-radius: 4px;
+}
+
+.mision-check:checked + .mision-casilla {
+  background: linear-gradient(var(--color-oro-claro), var(--color-oro));
+}
+
+.mision-check:checked + .mision-casilla::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.75rem;
+  border: solid var(--color-marino-oscuro);
+  border-width: 0 3px 3px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.mision-check:focus-visible + .mision-casilla {
+  outline: 3px solid var(--color-oro);
+  outline-offset: 2px;
+}
+
+.mision-titulo {
+  overflow-wrap: anywhere;
+}
+
+.mision-check:checked ~ .mision-titulo {
+  color: rgb(46 31 15 / 0.7);
+  text-decoration: line-through;
+}
+
+.mision-prioridad {
+  grid-area: prioridad;
+  justify-self: start;
+  /* Alineada con el título: ancho de la casilla + hueco */
+  margin-left: calc(1.5rem + var(--espacio-s));
+  padding: 0.1rem var(--espacio-s);
+  font-family: var(--fuente-titulos);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-tinta);
+  border: 2px solid var(--color-rareza);
+  border-radius: 999px;
+}
+
+.mision-eliminar {
+  grid-area: eliminar;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-marino);
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.mision-eliminar:hover {
+  color: var(--color-peligro);
+  border-color: currentColor;
+}
+
+/* --- Panel de estadísticas --- */
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-s);
+  margin: 0 0 var(--espacio-l);
+}
+
+.estadistica {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  padding: var(--espacio-s);
+  background: rgb(255 255 255 / 0.45);
+  border: 1px solid var(--color-pergamino-oscuro);
+  border-radius: var(--radio);
+}
+
+.estadistica dt {
+  font-size: 0.85rem;
+}
+
+.estadistica dd {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-marino);
+}
+
+/* --- Barra de progreso --- */
+.progreso-label {
+  display: block;
+  margin-bottom: var(--espacio-xs);
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  color: var(--color-marino);
+}
+
+.barra-progreso {
+  appearance: none;
+  width: 100%;
+  height: 1rem;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.6);
+  border: 2px solid var(--color-marino);
+  border-radius: 999px;
+}
+
+/* Chrome, Edge y Safari */
+.barra-progreso::-webkit-progress-bar {
+  background: transparent;
+}
+
+.barra-progreso::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--color-oro), var(--color-oro-claro));
+  border-radius: 999px;
+}
+
+/* Firefox */
+.barra-progreso::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--color-oro), var(--color-oro-claro));
+  border-radius: 999px;
+}
+
+.texto-progreso {
+  margin: var(--espacio-xs) 0 0;
+  font-style: italic;
+  text-align: center;
+}
+
+/* ==========================================================================
+   5. RESPONSIVE — tablet y escritorio
+   ========================================================================== */
+@media (min-width: 30rem) {
+  .mision {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "label prioridad eliminar";
+  }
+
+  .mision-prioridad {
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 56rem) {
+  body {
+    grid-template-columns: 20rem minmax(0, 46rem);
+    grid-template-areas:
+      "cabecera cabecera"
+      "lateral principal";
+    align-items: start;
+  }
+
+  main,
+  aside {
+    padding: var(--espacio-l);
+  }
+}
