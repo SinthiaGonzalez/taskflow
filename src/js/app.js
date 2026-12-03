@@ -1,8 +1,9 @@
 // Punto de entrada: guarda el estado, escucha los eventos y conecta la lógica con la interfaz.
 import { crearMision, alternarCompletada, eliminarMision } from './tasks.js';
 import { renderizarMisiones } from './ui.js';
+import { cargarMisiones, guardarMisiones } from './storage.js';
 
-let misiones = [];
+let misiones = cargarMisiones();
 
 const formulario = document.getElementById('form-mision');
 const campoTitulo = document.getElementById('titulo-mision');
@@ -10,11 +11,13 @@ const campoPrioridad = document.getElementById('prioridad-mision');
 const lista = document.getElementById('lista-misiones');
 
 /**
- * Sustituye el estado por uno nuevo y vuelve a pintar.
+ * Sustituye el estado por uno nuevo, lo guarda y vuelve a pintar.
+ * Todos los cambios pasan por aquí, así que se guardan siempre.
  * @param {Array} nuevasMisiones
  */
 function actualizar(nuevasMisiones) {
   misiones = nuevasMisiones;
+  guardarMisiones(misiones);
   renderizarMisiones(misiones);
 }
 
