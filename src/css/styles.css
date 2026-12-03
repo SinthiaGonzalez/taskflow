@@ -1,0 +1,36 @@
+/* ==========================================================================
+   1. VARIABLES — sistema de diseño
+   ========================================================================== */
+:root {
+  /* Colores principales */
+  --color-marino: #13234a;
+  --color-marino-oscuro: #0b1630;
+  --color-oro: #c9a33a;
+  --color-oro-claro: #e9cf7a;
+  --color-pergamino: #f2e4c2;
+  --color-pergamino-oscuro: #dcc797;
+  --color-tinta: #2e1f0f;
+  --color-plata: #b9c1cc;
+
+  /* Colores de rareza (prioridad) */
+  --rareza-comun: #8f8f8f;
+  --rareza-rara: #2f7fd8;
+  --rareza-epica: #9b4fd6;
+  --rareza-legendaria: #e07b1f;
+
+  /* Tipografías */
+  --fuente-titulos: "Cinzel", Georgia, serif;
+  --fuente-texto: "Crimson Pro", Georgia, serif;
+
+  /* Espaciados */
+  --espacio-xs: 0.25rem;
+  --espacio-s: 0.5rem;
+  --espacio-m: 1rem;
+  --espacio-l: 1.5rem;
+  --espacio-xl: 2.5rem;
+
+  /* Bordes y sombras */
+  --radio: 8px;
+  --borde-oro: 2px solid var(--color-oro);
+  --sombra: 0 4px 12px rgb(0 0 0 / 0.35);
+}
