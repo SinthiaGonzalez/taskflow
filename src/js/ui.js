@@ -10,14 +10,45 @@ const RAREZAS = {
 const lista = document.getElementById('lista-misiones');
 const plantilla = document.getElementById('plantilla-mision');
 const estadoVacio = document.getElementById('estado-vacio');
+const botonesFiltro = document.querySelectorAll('[data-filtro]');
+const statTotal = document.getElementById('stat-total');
+const statPendientes = document.getElementById('stat-pendientes');
+const statCompletadas = document.getElementById('stat-completadas');
+const barraProgreso = document.getElementById('barra-progreso');
+const textoProgreso = document.getElementById('texto-progreso');
 
 /**
- * Pinta la lista completa de misiones y muestra u oculta el estado vacío.
+ * Pinta la lista de misiones. Si está vacía, muestra el mensaje indicado.
  * @param {Array} misiones - Misiones que se muestran.
+ * @param {string} mensajeVacio - Texto para cuando no hay nada que mostrar.
  */
-export function renderizarMisiones(misiones) {
+export function renderizarMisiones(misiones, mensajeVacio) {
   lista.replaceChildren(...misiones.map(crearElementoMision));
+  estadoVacio.textContent = mensajeVacio;
   estadoVacio.hidden = misiones.length > 0;
+}
+
+/**
+ * Actualiza los números del panel y la barra de progreso.
+ * @param {{total: number, pendientes: number, completadas: number, porcentaje: number}} estadisticas
+ */
+export function renderizarEstadisticas({ total, pendientes, completadas, porcentaje }) {
+  statTotal.textContent = total;
+  statPendientes.textContent = pendientes;
+  statCompletadas.textContent = completadas;
+  barraProgreso.value = porcentaje;
+  barraProgreso.textContent = `${porcentaje}%`;
+  textoProgreso.textContent = `${porcentaje}% completado`;
+}
+
+/**
+ * Marca como pulsado el botón del filtro activo y desmarca el resto.
+ * @param {string} filtro - Filtro activo.
+ */
+export function marcarFiltroActivo(filtro) {
+  botonesFiltro.forEach((boton) => {
+    boton.setAttribute('aria-pressed', String(boton.dataset.filtro === filtro));
+  });
 }
 
 /**
