@@ -11,6 +11,7 @@
   --color-pergamino-oscuro: #dcc797;
   --color-tinta: #2e1f0f;
   --color-plata: #b9c1cc;
+  --color-peligro: #9b1c1c;
 
   /* Colores de rareza (prioridad) */
   --rareza-comun: #8f8f8f;
@@ -204,6 +205,127 @@ aside h2 {
   font-style: italic;
   text-align: center;
   color: rgb(46 31 15 / 0.75);
+}
+
+/* --- Lista de misiones --- */
+.lista-misiones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mision {
+  --color-rareza: var(--rareza-comun);
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-m);
+  padding: var(--espacio-s) var(--espacio-m);
+  background: rgb(255 255 255 / 0.45);
+  border: 1px solid var(--color-pergamino-oscuro);
+  border-left: 6px solid var(--color-rareza);
+  border-radius: var(--radio);
+}
+
+.mision[data-prioridad="2"] {
+  --color-rareza: var(--rareza-rara);
+}
+
+.mision[data-prioridad="3"] {
+  --color-rareza: var(--rareza-epica);
+}
+
+.mision[data-prioridad="4"] {
+  --color-rareza: var(--rareza-legendaria);
+}
+
+.mision-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--espacio-s);
+  min-width: 0;
+  cursor: pointer;
+}
+
+/* Checkbox real: invisible pero accesible (teclado y lector de pantalla) */
+.mision-check {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Casilla dibujada con CSS */
+.mision-casilla {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: rgb(255 255 255 / 0.7);
+  border: 2px solid var(--color-marino);
+  border-radius: 4px;
+}
+
+.mision-check:checked + .mision-casilla {
+  background: linear-gradient(var(--color-oro-claro), var(--color-oro));
+}
+
+.mision-check:checked + .mision-casilla::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.75rem;
+  border: solid var(--color-marino-oscuro);
+  border-width: 0 3px 3px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.mision-check:focus-visible + .mision-casilla {
+  outline: 3px solid var(--color-oro);
+  outline-offset: 2px;
+}
+
+.mision-titulo {
+  overflow-wrap: anywhere;
+}
+
+.mision-check:checked ~ .mision-titulo {
+  color: rgb(46 31 15 / 0.7);
+  text-decoration: line-through;
+}
+
+.mision-prioridad {
+  flex-shrink: 0;
+  padding: 0.1rem var(--espacio-s);
+  font-family: var(--fuente-titulos);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-tinta);
+  border: 2px solid var(--color-rareza);
+  border-radius: 999px;
+}
+
+.mision-eliminar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-marino);
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.mision-eliminar:hover {
+  color: var(--color-peligro);
+  border-color: currentColor;
 }
 
 /* ==========================================================================

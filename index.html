@@ -50,7 +50,7 @@
                 <button type="button" class="filtro" data-filtro="completadas" aria-pressed="false">Completadas</button>
             </nav>
 
-            <ul id="lista-misiones"></ul>
+            <ul id="lista-misiones" class="lista-misiones"></ul>
 
             <p id="estado-vacio" class="estado-vacio">Tu diario está vacío. ¡Añade tu primera misión!</p>
         </section>
@@ -78,9 +78,10 @@
         <p id="texto-progreso" aria-live="polite">0% completado</p>
     </aside>
     <template id="plantilla-mision">
-        <li>
-            <label>
+        <li class="mision">
+            <label class="mision-label">
                 <input type="checkbox" class="mision-check">
+                <span class="mision-casilla" aria-hidden="true"></span>
                 <span class="mision-titulo"></span>
             </label>
             <span class="mision-prioridad"></span>
