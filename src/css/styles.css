@@ -34,3 +34,41 @@
   --borde-oro: 2px solid var(--color-oro);
   --sombra: 0 4px 12px rgb(0 0 0 / 0.35);
 }
+
+/* ==========================================================================
+   2. BASE — estilos generales
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--fuente-texto);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: var(--color-pergamino);
+  background: radial-gradient(circle at top, var(--color-marino), var(--color-marino-oscuro));
+}
+
+h1,
+h2 {
+  margin: 0 0 var(--espacio-m);
+  font-family: var(--fuente-titulos);
+  line-height: 1.2;
+  color: var(--color-oro);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-oro-claro);
+  outline-offset: 2px;
+}
