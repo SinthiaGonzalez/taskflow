@@ -39,3 +39,28 @@ export function alternarCompletada(misiones, id) {
 export function eliminarMision(misiones, id) {
   return misiones.filter((mision) => mision.id !== id);
 }
+
+/**
+ * Devuelve solo las misiones que corresponden al filtro.
+ * @param {Array} misiones - Lista completa.
+ * @param {'todas'|'pendientes'|'completadas'} filtro
+ * @returns {Array}
+ */
+export function filtrarMisiones(misiones, filtro) {
+  if (filtro === 'pendientes') return misiones.filter((mision) => !mision.completada);
+  if (filtro === 'completadas') return misiones.filter((mision) => mision.completada);
+  return misiones;
+}
+
+/**
+ * Calcula los números del panel de estadísticas.
+ * @param {Array} misiones - Lista completa.
+ * @returns {{total: number, pendientes: number, completadas: number, porcentaje: number}}
+ */
+export function calcularEstadisticas(misiones) {
+  const total = misiones.length;
+  const completadas = misiones.filter((mision) => mision.completada).length;
+  const porcentaje = total === 0 ? 0 : Math.round((completadas / total) * 100);
+
+  return { total, pendientes: total - completadas, completadas, porcentaje };
+}
