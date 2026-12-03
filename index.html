@@ -22,33 +22,37 @@
         <p>¡Por la Victoria!</p>
     </header>
     <main>
-        <form id="form-mision">
-            <label for="titulo-mision">Nueva misión</label>
-            <input type="text" id="titulo-mision" name="titulo" placeholder="Ej.: Derrotar al dragón de la colada"
-                maxlength="100" autocomplete="off" required>
+        <form id="form-mision" class="form-mision">
+            <div class="campo campo-titulo">
+                <label for="titulo-mision">Nueva misión</label>
+                <input type="text" id="titulo-mision" name="titulo" placeholder="Ej.: Derrotar al dragón de la colada"
+                    maxlength="100" autocomplete="off" required>
+            </div>
 
-            <label for="prioridad-mision">Prioridad</label>
-            <select id="prioridad-mision" name="prioridad">
-                <option value="1">Común</option>
-                <option value="2">Rara</option>
-                <option value="3">Épica</option>
-                <option value="4">Legendaria</option>
-            </select>
+            <div class="campo">
+                <label for="prioridad-mision">Prioridad</label>
+                <select id="prioridad-mision" name="prioridad">
+                    <option value="1">Común</option>
+                    <option value="2">Rara</option>
+                    <option value="3">Épica</option>
+                    <option value="4">Legendaria</option>
+                </select>
+            </div>
 
-            <button type="submit">Añadir misión</button>
+            <button type="submit" class="boton-oro">Añadir misión</button>
         </form>
         <section aria-labelledby="titulo-lista">
             <h2 id="titulo-lista">Mis misiones</h2>
 
-            <nav aria-label="Filtrar misiones">
-                <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
-                <button type="button" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
-                <button type="button" data-filtro="completadas" aria-pressed="false">Completadas</button>
+            <nav aria-label="Filtrar misiones" class="filtros">
+                <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas</button>
+                <button type="button" class="filtro" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
+                <button type="button" class="filtro" data-filtro="completadas" aria-pressed="false">Completadas</button>
             </nav>
 
             <ul id="lista-misiones"></ul>
 
-            <p id="estado-vacio">Tu diario está vacío. ¡Añade tu primera misión!</p>
+            <p id="estado-vacio" class="estado-vacio">Tu diario está vacío. ¡Añade tu primera misión!</p>
         </section>
     </main>
     <aside aria-labelledby="titulo-estadisticas">
