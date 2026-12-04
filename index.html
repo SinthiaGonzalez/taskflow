@@ -12,9 +12,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:wght@400;600&display=swap"
         rel="stylesheet">
-    <!-- Durante la migración conviven los dos: output.css (Tailwind) y styles.css (lo que falta por migrar) -->
+    <!-- CSS generado por Tailwind a partir de src/css/input.css (npm run dev / npm run build) -->
     <link rel="stylesheet" href="src/css/output.css">
-    <link rel="stylesheet" href="src/css/styles.css">
 </head>
 
 <body
@@ -74,24 +73,31 @@
         <h2 id="titulo-estadisticas" class="mb-4 font-titulos text-[1.5em] leading-[1.2] font-bold text-marino">
             Estadísticas</h2>
 
-        <dl class="estadisticas">
-            <div class="estadistica">
-                <dt>Total</dt>
-                <dd id="stat-total">0</dd>
+        <!-- flex-col-reverse: en el HTML va primero la etiqueta (dt), pero se pinta debajo del número (dd) -->
+        <dl class="mb-6 grid grid-cols-[repeat(3,1fr)] gap-2">
+            <div
+                class="flex flex-col-reverse items-center rounded-lg border border-pergamino-oscuro bg-white/45 p-2">
+                <dt class="text-[0.85rem]">Total</dt>
+                <dd id="stat-total" class="font-titulos text-[1.75rem] leading-[1.1] font-bold text-marino">0</dd>
             </div>
-            <div class="estadistica">
-                <dt>Pendientes</dt>
-                <dd id="stat-pendientes">0</dd>
+            <div
+                class="flex flex-col-reverse items-center rounded-lg border border-pergamino-oscuro bg-white/45 p-2">
+                <dt class="text-[0.85rem]">Pendientes</dt>
+                <dd id="stat-pendientes" class="font-titulos text-[1.75rem] leading-[1.1] font-bold text-marino">0</dd>
             </div>
-            <div class="estadistica">
-                <dt>Completadas</dt>
-                <dd id="stat-completadas">0</dd>
+            <div
+                class="flex flex-col-reverse items-center rounded-lg border border-pergamino-oscuro bg-white/45 p-2">
+                <dt class="text-[0.85rem]">Completadas</dt>
+                <dd id="stat-completadas" class="font-titulos text-[1.75rem] leading-[1.1] font-bold text-marino">0</dd>
             </div>
         </dl>
 
-        <label for="barra-progreso" class="progreso-label">Progreso</label>
-        <progress id="barra-progreso" class="barra-progreso" value="0" max="100">0%</progress>
-        <p id="texto-progreso" class="texto-progreso" aria-live="polite">0% completado</p>
+        <label for="barra-progreso" class="mb-1 block font-titulos font-semibold text-marino">Progreso</label>
+        <!-- barra-fondo: y barra-relleno: son variantes propias definidas en input.css -->
+        <progress id="barra-progreso" value="0" max="100" class="h-4 w-full appearance-none overflow-hidden rounded-full border-2 border-marino bg-white/60 align-[-0.2em]
+            barra-fondo:bg-transparent
+            barra-relleno:rounded-full barra-relleno:bg-linear-to-r/srgb barra-relleno:from-oro barra-relleno:to-oro-claro">0%</progress>
+        <p id="texto-progreso" class="mt-1 text-center italic" aria-live="polite">0% completado</p>
     </aside>
     <!--
         Plantilla de una misión. Las clases mision, mision-check, mision-titulo, mision-prioridad

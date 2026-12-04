@@ -39,10 +39,27 @@
   /* Sombras */
   --shadow-panel: 0 4px 12px rgb(0 0 0 / 0.35);
 
-  /* Puntos de corte propios (los mismos que en styles.css)
+  /* Puntos de corte propios (los mismos que usaba el CSS original)
      → prefijos xs: y escritorio: en las clases */
   --breakpoint-xs: 30rem;
   --breakpoint-escritorio: 56rem;
+}
+
+/* ==========================================================================
+   VARIANTES PROPIAS — para las partes internas de <progress>
+   Cada navegador las llama distinto, así que una variante agrupa los dos
+   nombres y en el HTML basta con escribir barra-relleno:bg-oro, etc.
+   ========================================================================== */
+@custom-variant barra-fondo (&::-webkit-progress-bar);
+@custom-variant barra-relleno {
+  /* Chrome, Edge y Safari */
+  &::-webkit-progress-value {
+    @slot;
+  }
+  /* Firefox */
+  &::-moz-progress-bar {
+    @slot;
+  }
 }
 
 /* ==========================================================================
