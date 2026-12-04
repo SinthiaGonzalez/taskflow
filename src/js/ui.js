@@ -16,6 +16,10 @@ const statPendientes = document.getElementById('stat-pendientes');
 const statCompletadas = document.getElementById('stat-completadas');
 const barraProgreso = document.getElementById('barra-progreso');
 const textoProgreso = document.getElementById('texto-progreso');
+const medallonProgreso = document.getElementById('medallon-progreso');
+const porcentajeProgreso = document.getElementById('porcentaje-progreso');
+const totalMedallon = document.getElementById('total-medallon');
+const contadores = document.querySelectorAll('[data-contador]');
 
 /**
  * Pinta la lista de misiones. Si está vacía, muestra el mensaje indicado.
@@ -29,7 +33,7 @@ export function renderizarMisiones(misiones, mensajeVacio) {
 }
 
 /**
- * Actualiza los números del panel y la barra de progreso.
+ * Actualiza los números del panel, la barra, el anillo del medallón y los contadores de las pestañas.
  * @param {{total: number, pendientes: number, completadas: number, porcentaje: number}} estadisticas
  */
 export function renderizarEstadisticas({ total, pendientes, completadas, porcentaje }) {
@@ -39,6 +43,17 @@ export function renderizarEstadisticas({ total, pendientes, completadas, porcent
   barraProgreso.value = porcentaje;
   barraProgreso.textContent = `${porcentaje}%`;
   textoProgreso.textContent = `${porcentaje}% completado`;
+
+  // El anillo se dibuja en CSS a partir de la variable --progreso (ver anillo-progreso en input.css)
+  medallonProgreso.style.setProperty('--progreso', porcentaje);
+  porcentajeProgreso.textContent = `${porcentaje}%`;
+  totalMedallon.textContent = total;
+
+  // Número entre paréntesis en cada pestaña: "Todas (3)", "Pendientes (2)"...
+  const valores = { todas: total, pendientes, completadas };
+  contadores.forEach((contador) => {
+    contador.textContent = `(${valores[contador.dataset.contador]})`;
+  });
 }
 
 /**
