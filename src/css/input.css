@@ -32,6 +32,9 @@
   --color-epica: #9b4fd6;
   --color-legendaria: #e07b1f;
 
+  /* Azul real del panel de estadísticas */
+  --color-azul-real: #24468f;
+
   /* Brillo azul mágico (anillo y barra de progreso) */
   --color-brillo: #4fc3ff;
 
@@ -41,6 +44,7 @@
 
   /* Sombras */
   --shadow-panel: 0 4px 12px rgb(0 0 0 / 0.35);
+  --shadow-marco: 0 8px 22px rgb(0 0 0 / 0.6);   /* sombra del contenedor con marco */
 
   /* Puntos de corte propios (los mismos que usaba el CSS original)
      → prefijos xs: y escritorio: en las clases */
@@ -85,11 +89,64 @@
    Sintaxis: url  corte(px de la imagen)  /  ancho en pantalla
    background-clip: padding-box hace que el fondo no asome por fuera del marco. */
 
-/* Marco de piedra con esquinas doradas: panel principal y barra lateral */
+/* --- Marco de piedra (marco-piedra.svg) ---
+   Es un SVG: una imagen hecha de formas y degradados, no de píxeles,
+   así que se ve nítida a cualquier tamaño.
+   border-image la corta en 9 trozos a 150 unidades de cada borde del SVG:
+   las esquinas se pegan tal cual y los lados se estiran. Se usa en móvil.
+   El fondo NO va aquí: cada elemento pone el suyo con clases (bg-linear-to-b...).
+   Los fondos de Tailwind se pintan por defecto también debajo del borde
+   (border-box), así no asoma el fondo de la página por el filo interior del marco. */
 @utility marco-piedra {
-  border: 1.25rem solid transparent;
-  border-image: url("../../assets/img/marcos/marco-piedra-oro.webp") 260 / 5rem stretch;
+  border: 2rem solid transparent;
+  border-image: url("../../assets/img/marcos/marco-piedra.svg") 150 / 2rem stretch;
+}
+
+/* --- Marco con "ventanas" (escritorio) ---
+   El marco y la división son UNA sola pieza de piedra: el contenedor.
+     - border  = el bisel exterior en relieve (piedra-borde-recta.webp con border-image;
+                 su esquina de arriba a la derecha es recta, sin chaflán)
+     - padding = la cara lisa de la piedra alrededor de los paneles
+     - gap     = la cara lisa entre los dos paneles (la división)
+   La cara (piedra-cara.webp) es el fondo del contenedor, una sola imagen
+   continua: por eso en las uniones en "T" de la división no hay cortes.
+   border-image: 56 = dónde se corta la imagen (el grosor del bisel dibujado
+   en el archivo de 512 px); --marco = el grosor con que se ve en pantalla. */
+@utility marco-ventanas {
+  --marco: 14px;     /* bisel exterior */
+  --borde: 6px;      /* cara de piedra alrededor de los paneles */
+  --division: 8px;   /* cara de piedra entre paneles */
+  --ancho-izq: 22rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ancho-izq) 1fr;
+  gap: var(--division);
+  padding: var(--borde);
+  border: var(--marco) solid transparent;
+  border-image: url("../../assets/img/marcos/piedra-borde-recta.webp") 56 / var(--marco) stretch;
+  /* La cara solo se pinta dentro del bisel (padding-box) */
+  background: url("../../assets/img/marcos/piedra-cara.webp") center / cover padding-box;
+  /* drop-shadow sigue la forma real de lo dibujado (respeta las esquinas
+     achaflanadas); box-shadow haría una sombra rectangular, por eso se anula
+     la de móvil (shadow-marco) */
+  box-shadow: none;
+  filter: drop-shadow(0 12px 20px rgb(0 0 0 / 0.6));
+}
+
+/* Panel "hundido" en la piedra, como una ventana: el mismo bloque de piedra
+   girado 180° (piedra-hueco.webp), así la luz cae al revés que en el marco:
+   oscuro arriba, claro abajo = la superficie baja hacia dentro.
+   background-clip: padding-box = el azul no pasa por debajo del bisel. */
+@utility panel-hundido {
+  position: relative;
+  border: 8px solid transparent;
+  border-image: url("../../assets/img/marcos/piedra-hueco.webp") 56 / 8px stretch;
   background-clip: padding-box;
+  box-shadow:
+    /* Filo dorado interior (las sombras inset se apilan: la primera queda encima) */
+    inset 0 0 0 2px #c9a24a,
+    /* Sombra que proyecta la piedra dentro del panel */
+    inset 4px 6px 12px rgb(0 0 0 / 0.6);
 }
 
 /* Marcos finos con gemas: tarjetas de misión (plata = normal, oro = épica/legendaria) */

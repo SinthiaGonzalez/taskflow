@@ -18,6 +18,7 @@ const barraProgreso = document.getElementById('barra-progreso');
 const textoProgreso = document.getElementById('texto-progreso');
 const medallonProgreso = document.getElementById('medallon-progreso');
 const porcentajeProgreso = document.getElementById('porcentaje-progreso');
+const totalMedallon = document.getElementById('total-medallon');
 const contadores = document.querySelectorAll('[data-contador]');
 
 /**
@@ -46,6 +47,7 @@ export function renderizarEstadisticas({ total, pendientes, completadas, porcent
   // El anillo se dibuja en CSS a partir de la variable --progreso (ver anillo-progreso en input.css)
   medallonProgreso.style.setProperty('--progreso', porcentaje);
   porcentajeProgreso.textContent = `${porcentaje}%`;
+  totalMedallon.textContent = total;
 
   // Número entre paréntesis en cada pestaña: "Todas (3)", "Pendientes (2)"...
   const valores = { todas: total, pendientes, completadas };

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3584 1184" width="3584" height="1184">
+  <title>Marco de piedra biselada (esquinas rectas)</title>
+  <defs>
+    <!-- Cuerpo exterior: luz desde arriba -->
+    <linearGradient id="cuerpo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b1adab"/>
+      <stop offset="0.04" stop-color="#a8a4a2"/>
+      <stop offset="0.5" stop-color="#8d8987"/>
+      <stop offset="0.96" stop-color="#6c6865"/>
+      <stop offset="1" stop-color="#4a4645"/>
+    </linearGradient>
+    <!-- Cara interior del bisel -->
+    <linearGradient id="bisel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a8684"/>
+      <stop offset="0.5" stop-color="#7c7876"/>
+      <stop offset="1" stop-color="#6a6663"/>
+    </linearGradient>
+    <!-- Brillo del canto (fuerte arriba, se apaga abajo) -->
+    <linearGradient id="brillo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2ddd9" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#d0cbc7" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#bdb8b4" stop-opacity="0.25"/>
+    </linearGradient>
+    <!-- Brillo lateral izquierdo / derecho -->
+    <linearGradient id="brilloLado" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d6d1cd" stop-opacity="0.8"/>
+      <stop offset="0.03" stop-color="#d6d1cd" stop-opacity="0"/>
+      <stop offset="0.97" stop-color="#d6d1cd" stop-opacity="0"/>
+      <stop offset="1" stop-color="#d6d1cd" stop-opacity="0.6"/>
+    </linearGradient>
+    <!-- Banda oscura interior -->
+    <linearGradient id="banda" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#363435"/>
+      <stop offset="1" stop-color="#4a4848"/>
+    </linearGradient>
+
+    <!-- Textura suave de piedra -->
+    <filter id="textura" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="3" seed="4" result="ruido"/>
+      <feColorMatrix in="ruido" type="matrix"
+        values="0 0 0 0 0.5
+                0 0 0 0 0.5
+                0 0 0 0 0.5
+                0 0 0 1.4 -0.55" result="manchas"/>
+      <feComposite in="manchas" in2="SourceGraphic" operator="in"/>
+    </filter>
+
+    <!-- Sombra que proyecta el bisel sobre la banda oscura -->
+    <filter id="sombraInterior" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <!-- Máscara: todo visible menos el hueco central -->
+    <mask id="hueco" maskUnits="userSpaceOnUse" x="0" y="0" width="3584" height="1184">
+      <rect width="3584" height="1184" fill="#fff"/>
+      <rect x="131" y="144" width="3322" height="928" rx="4" fill="#000"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#hueco)">
+    <!-- Contorno oscuro exterior -->
+    <rect x="0" y="0" width="3584" height="1184" rx="4" fill="#4b4746"/>
+    <!-- Cuerpo de piedra -->
+    <rect x="5" y="4" width="3574" height="1172" rx="4" fill="url(#cuerpo)"/>
+    <!-- Brillo superior del canto exterior -->
+    <rect x="14" y="34" width="3556" height="1100" rx="4" fill="none" stroke="url(#brillo)" stroke-width="9"/>
+    <rect x="12" y="12" width="3560" height="1150" rx="4" fill="none" stroke="url(#brilloLado)" stroke-width="10"/>
+    <!-- Sombra bajo el brillo -->
+    <rect x="22" y="46" width="3540" height="1084" rx="4" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="16"/>
+
+    <!-- Cara interior del bisel -->
+    <rect x="68" y="70" width="3448" height="1054" rx="4" fill="url(#bisel)"/>
+    <!-- Brillo del escalón interior (la línea clara junto a la banda oscura) -->
+    <rect x="84" y="98" width="3416" height="1014" rx="4" fill="none" stroke="url(#brillo)" stroke-width="7"/>
+    <rect x="84" y="98" width="3416" height="1014" rx="4" fill="none" stroke="url(#brilloLado)" stroke-width="8"/>
+
+    <!-- Banda oscura interior -->
+    <rect x="106" y="104" width="3380" height="1001" rx="12" fill="url(#banda)"/>
+    <!-- Sombra del bisel cayendo sobre la banda -->
+    <rect x="106" y="104" width="3380" height="1001" rx="12" fill="none" stroke="#000" stroke-opacity="0.45" stroke-width="10" filter="url(#sombraInterior)"/>
+    <!-- Filo fino junto al hueco -->
+    <rect x="129" y="142" width="3326" height="932" rx="5" fill="none" stroke="#2c2a2b" stroke-width="4"/>
+
+    <!-- Textura suave encima de toda la piedra -->
+    <rect x="5" y="4" width="3574" height="1172" rx="4" fill="#888" filter="url(#textura)" opacity="0.22"/>
+
+    <!-- Arañazos y marcas de la piedra -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M760 40 q40 -6 80 2 M790 46 l40 -8" stroke="#e8e4e0" stroke-width="5" opacity="0.8"/>
+      <path d="M2700 30 l55 18 M2740 22 l60 10 l18 22" stroke="#e8e4e0" stroke-width="6" opacity="0.85"/>
+      <path d="M2702 36 l55 18 M2742 28 l58 10 l16 22" stroke="#5b5755" stroke-width="3" opacity="0.6"/>
+      <path d="M1060 1118 l60 30 M1068 1122 l45 26" stroke="#d8d3cf" stroke-width="6" opacity="0.75"/>
+      <path d="M1066 1126 l58 30" stroke="#4b4745" stroke-width="3" opacity="0.6"/>
+      <path d="M2020 1120 l26 6 M2185 1112 l34 -4" stroke="#d8d3cf" stroke-width="5" opacity="0.7"/>
+      <path d="M3075 1132 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0" stroke="#3f3b3a" stroke-width="5" opacity="0.7"/>
+      <path d="M3540 455 l8 30 M3546 490 a6 6 0 1 0 12 0 a6 6 0 1 0 -12 0" stroke="#d8d3cf" stroke-width="4" opacity="0.7"/>
+      <path d="M40 520 l-6 50 M44 900 l-4 40" stroke="#c9c4c0" stroke-width="4" opacity="0.6"/>
+    </g>
+  </g>
+</svg>
