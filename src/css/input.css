@@ -32,6 +32,9 @@
   --color-epica: #9b4fd6;
   --color-legendaria: #e07b1f;
 
+  /* Brillo azul mágico (anillo y barra de progreso) */
+  --color-brillo: #4fc3ff;
+
   /* Tipografías */
   --font-titulos: "Cinzel", Georgia, serif;
   --font-texto: "Crimson Pro", Georgia, serif;
@@ -73,6 +76,61 @@
   background:
     radial-gradient(circle at top, rgb(19 35 74 / 0.55), rgb(11 22 48 / 0.92)),
     url("../../assets/img/fondos/ciudad-castillo.webp") center / cover fixed;
+}
+
+/* --- Marcos con border-image ---
+   border-image corta la imagen en 9 trozos: las 4 esquinas se dibujan tal cual
+   y los 4 lados se estiran. Así el adorno de las esquinas nunca se deforma,
+   mida lo que mida la caja.
+   Sintaxis: url  corte(px de la imagen)  /  ancho en pantalla
+   background-clip: padding-box hace que el fondo no asome por fuera del marco. */
+
+/* Marco de piedra con esquinas doradas: panel principal y barra lateral */
+@utility marco-piedra {
+  border: 1.25rem solid transparent;
+  border-image: url("../../assets/img/marcos/marco-piedra-oro.webp") 260 / 5rem stretch;
+  background-clip: padding-box;
+}
+
+/* Marcos finos con gemas: tarjetas de misión (plata = normal, oro = épica/legendaria) */
+@utility marco-plata {
+  border: 0.5rem solid transparent;
+  border-image: url("../../assets/img/marcos/marco-plata-gemas.webp") 130 / 2rem stretch;
+  background-clip: padding-box;
+}
+
+@utility marco-oro {
+  border: 0.5rem solid transparent;
+  border-image: url("../../assets/img/marcos/marco-oro-gemas.webp") 130 / 2rem stretch;
+  background-clip: padding-box;
+}
+
+/* Pergamino enrollado: con "fill" el centro de la imagen también se pinta (es el papel).
+   Los cortes laterales (120) guardan los rodillos para que no se estiren. */
+@utility pergamino {
+  border-style: solid;
+  border-color: transparent;
+  border-width: 1.25rem 2.75rem;
+  border-image: url("../../assets/img/marcos/pergamino.webp") 80 120 fill / 1.25rem 2.75rem stretch;
+}
+
+/* --- Anillo de progreso del medallón ---
+   conic-gradient pinta un "quesito": azul hasta el porcentaje y gris el resto.
+   La máscara radial lo vacía por dentro para dejar solo el aro.
+   --progreso lo cambia el JavaScript (0–100). */
+@utility anillo-progreso {
+  background: conic-gradient(var(--color-brillo) calc(var(--progreso) * 1%), rgb(255 255 255 / 0.15) 0);
+  mask: radial-gradient(farthest-side, transparent 80%, #000 81%);
+  filter: drop-shadow(0 0 6px var(--color-brillo));
+  transition: --progreso 0.8s ease;
+}
+
+/* Registrar --progreso como número permite ANIMARLO con transition
+   (una variable normal saltaría de golpe de un valor a otro). */
+@property --progreso {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
 }
 
 /* ==========================================================================
