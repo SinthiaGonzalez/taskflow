@@ -37,87 +37,6 @@
 }
 
 /* ==========================================================================
-   2. BASE — estilos generales
-   ========================================================================== */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: var(--fuente-texto);
-  font-size: 1.125rem;
-  line-height: 1.5;
-  color: var(--color-pergamino);
-  background: radial-gradient(circle at top, var(--color-marino), var(--color-marino-oscuro));
-}
-
-h1,
-h2 {
-  margin: 0 0 var(--espacio-m);
-  font-family: var(--fuente-titulos);
-  line-height: 1.2;
-  color: var(--color-oro);
-}
-
-button,
-input,
-select {
-  font: inherit;
-}
-
-:focus-visible {
-  outline: 3px solid var(--color-oro-claro);
-  outline-offset: 2px;
-}
-/* ==========================================================================
-   3. LAYOUT — distribución de la página
-   ========================================================================== */
-body {
-  display: grid;
-  grid-template-columns: minmax(0, 40rem);
-  grid-template-areas:
-    "cabecera"
-    "principal"
-    "lateral";
-  justify-content: center;
-  align-content: start;
-  gap: var(--espacio-l);
-  padding: var(--espacio-l) var(--espacio-m);
-}
-
-header {
-  grid-area: cabecera;
-  text-align: center;
-}
-
-main {
-  grid-area: principal;
-}
-
-aside {
-  grid-area: lateral;
-}
-
-main,
-aside {
-  padding: var(--espacio-m);
-  color: var(--color-tinta);
-  background: var(--color-pergamino);
-  border: var(--borde-oro);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
-}
-
-main h2,
-aside h2 {
-  color: var(--color-marino);
-}
-
-/* ==========================================================================
    4. COMPONENTES
    ========================================================================== */
 
@@ -418,20 +337,5 @@ aside h2 {
 
   .mision-prioridad {
     margin-left: 0;
-  }
-}
-
-@media (min-width: 56rem) {
-  body {
-    grid-template-columns: 20rem minmax(0, 46rem);
-    grid-template-areas:
-      "cabecera cabecera"
-      "lateral principal";
-    align-items: start;
-  }
-
-  main,
-  aside {
-    padding: var(--espacio-l);
   }
 }

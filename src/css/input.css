@@ -38,4 +38,20 @@
 
   /* Sombras */
   --shadow-panel: 0 4px 12px rgb(0 0 0 / 0.35);
+
+  /* Puntos de corte propios (los mismos que en styles.css)
+     → prefijos xs: y escritorio: en las clases */
+  --breakpoint-xs: 30rem;
+  --breakpoint-escritorio: 56rem;
+}
+
+/* ==========================================================================
+   BASE — estilos globales que no se pueden poner como clase en un elemento
+   ========================================================================== */
+@layer base {
+  /* Contorno de foco del teclado para cualquier elemento */
+  :focus-visible {
+    outline: 3px solid var(--color-oro-claro);
+    outline-offset: 2px;
+  }
 }

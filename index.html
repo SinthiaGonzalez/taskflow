@@ -12,16 +12,20 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:wght@400;600&display=swap"
         rel="stylesheet">
+    <!-- Durante la migración conviven los dos: output.css (Tailwind) y styles.css (lo que falta por migrar) -->
+    <link rel="stylesheet" href="src/css/output.css">
     <link rel="stylesheet" href="src/css/styles.css">
 </head>
 
-<body>
-    <header>
-        <h1>TaskFlow</h1>
-        <p>Diario de Misiones</p>
-        <p>¡Por la Victoria!</p>
+<body
+    class="grid min-h-screen grid-cols-[minmax(0,40rem)] content-start justify-center gap-6 bg-radial-[circle_at_top] from-marino to-marino-oscuro px-4 py-6 font-texto text-lg leading-normal text-pergamino escritorio:grid-cols-[20rem_minmax(0,46rem)] escritorio:items-start">
+    <header class="text-center escritorio:col-span-2">
+        <h1 class="mb-4 font-titulos text-4xl leading-tight font-bold text-oro">TaskFlow</h1>
+        <p class="my-4.5">Diario de Misiones</p>
+        <p class="my-4.5">¡Por la Victoria!</p>
     </header>
-    <main>
+    <main
+        class="rounded-lg border-2 border-oro bg-pergamino p-4 text-tinta shadow-panel escritorio:col-start-2 escritorio:row-start-2 escritorio:p-6">
         <form id="form-mision" class="form-mision">
             <div class="campo campo-titulo">
                 <label for="titulo-mision">Nueva misión</label>
@@ -42,7 +46,8 @@
             <button type="submit" class="boton-oro">Añadir misión</button>
         </form>
         <section aria-labelledby="titulo-lista">
-            <h2 id="titulo-lista">Mis misiones</h2>
+            <h2 id="titulo-lista" class="mb-4 font-titulos text-[1.5em] leading-tight font-bold text-marino">Mis misiones
+            </h2>
 
             <nav aria-label="Filtrar misiones" class="filtros">
                 <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas</button>
@@ -55,8 +60,10 @@
             <p id="estado-vacio" class="estado-vacio">Tu diario está vacío. ¡Añade tu primera misión!</p>
         </section>
     </main>
-    <aside aria-labelledby="titulo-estadisticas">
-        <h2 id="titulo-estadisticas">Estadísticas</h2>
+    <aside aria-labelledby="titulo-estadisticas"
+        class="rounded-lg border-2 border-oro bg-pergamino p-4 text-tinta shadow-panel escritorio:col-start-1 escritorio:row-start-2 escritorio:p-6">
+        <h2 id="titulo-estadisticas" class="mb-4 font-titulos text-[1.5em] leading-tight font-bold text-marino">
+            Estadísticas</h2>
 
         <dl class="estadisticas">
             <div class="estadistica">
