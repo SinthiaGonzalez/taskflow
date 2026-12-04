@@ -12,16 +12,31 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:wght@400;600&display=swap"
         rel="stylesheet">
+    <link rel="icon" href="assets/img/favicon.png" type="image/png">
     <!-- CSS generado por Tailwind a partir de src/css/input.css (npm run dev / npm run build) -->
     <link rel="stylesheet" href="src/css/output.css">
 </head>
 
 <body
-    class="grid min-h-screen grid-cols-[minmax(0,40rem)] content-start justify-center gap-6 bg-radial-[circle_at_top] from-marino to-marino-oscuro px-4 py-6 font-texto text-lg leading-normal text-pergamino escritorio:grid-cols-[20rem_minmax(0,46rem)] escritorio:items-start">
+    class="grid min-h-screen grid-cols-[minmax(0,40rem)] content-start justify-center gap-6 fondo-reino px-4 py-6 font-texto text-lg leading-normal text-pergamino escritorio:grid-cols-[20rem_minmax(0,46rem)] escritorio:items-start">
     <header class="text-center escritorio:col-span-2">
-        <h1 class="mb-4 font-titulos text-4xl leading-[1.2] font-bold text-oro">TaskFlow</h1>
-        <p class="my-4.5">Diario de Misiones</p>
-        <p class="my-4.5">¡Por la Victoria!</p>
+        <!--
+            Marco de la cabecera. Las medidas en % salen de la propia imagen:
+            el hueco transparente va del 48 % al 81 % de su alto, y el escudo baja hasta el 55 %.
+            aspect-[1600/791] mantiene la proporción de la imagen a cualquier ancho.
+        -->
+        <div class="relative mx-auto aspect-[1600/791] w-full max-w-xl">
+            <!-- Fondo oscuro dentro del hueco del marco (va detrás de la imagen) -->
+            <div aria-hidden="true" class="absolute inset-x-[6%] top-[48%] bottom-[19%] rounded-[2rem] bg-marino-oscuro/85">
+            </div>
+            <img src="assets/img/marcos/cabecera-escudo.webp" alt="" width="1600" height="791"
+                class="absolute inset-0 size-full">
+            <h1
+                class="absolute inset-x-[10%] top-[55%] bottom-[19%] grid place-items-center font-titulos text-3xl leading-[1.2] font-bold text-oro xs:text-4xl">
+                TaskFlow</h1>
+        </div>
+        <p class="-mt-4 font-titulos text-xl font-semibold tracking-wide text-oro-claro">Diario de Misiones</p>
+        <p class="mt-1 italic">¡Por la Victoria!</p>
     </header>
     <main
         class="rounded-lg border-2 border-oro bg-pergamino p-4 text-tinta shadow-panel escritorio:col-start-2 escritorio:row-start-2 escritorio:p-6">

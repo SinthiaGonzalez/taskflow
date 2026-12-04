@@ -63,6 +63,19 @@
 }
 
 /* ==========================================================================
+   UTILIDADES PROPIAS — clases nuevas que no existen en Tailwind
+   ========================================================================== */
+
+/* Fondo de la página: la ciudad del castillo con una capa azul marino encima
+   (más clara arriba, más oscura abajo) para que el texto se lea bien.
+   La ruta es relativa a output.css, que está en src/css/. */
+@utility fondo-reino {
+  background:
+    radial-gradient(circle at top, rgb(19 35 74 / 0.55), rgb(11 22 48 / 0.92)),
+    url("../../assets/img/fondos/ciudad-castillo.webp") center / cover fixed;
+}
+
+/* ==========================================================================
    BASE — estilos globales que no se pueden poner como clase en un elemento
    ========================================================================== */
 @layer base {
