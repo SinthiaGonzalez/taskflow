@@ -64,7 +64,7 @@
                     class="cursor-pointer rounded-full border-2 border-marino px-4 py-1 font-titulos text-[0.95rem] text-marino hover:bg-marino/10 aria-pressed:bg-marino aria-pressed:text-oro-claro">Completadas</button>
             </nav>
 
-            <ul id="lista-misiones" class="lista-misiones"></ul>
+            <ul id="lista-misiones" class="flex flex-col gap-2"></ul>
 
             <p id="estado-vacio" class="my-6 text-center text-tinta/75 italic">Tu diario está vacío. ¡Añade tu primera misión!</p>
         </section>
@@ -93,15 +93,34 @@
         <progress id="barra-progreso" class="barra-progreso" value="0" max="100">0%</progress>
         <p id="texto-progreso" class="texto-progreso" aria-live="polite">0% completado</p>
     </aside>
+    <!--
+        Plantilla de una misión. Las clases mision, mision-check, mision-titulo, mision-prioridad
+        y mision-eliminar son "ganchos" para el JavaScript: no dan estilo, pero no se pueden borrar.
+        Móvil: 2 columnas (título y rareza apilados, ✕ a la derecha). Desde xs: 3 columnas en una fila.
+    -->
     <template id="plantilla-mision">
-        <li class="mision">
-            <label class="mision-label">
-                <input type="checkbox" class="mision-check">
-                <span class="mision-casilla" aria-hidden="true"></span>
-                <span class="mision-titulo"></span>
+        <li class="mision grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 rounded-lg border border-l-6 border-pergamino-oscuro border-l-(color:--color-rareza) bg-white/45 px-4 py-2
+            [--color-rareza:var(--color-comun)]
+            data-[prioridad=2]:[--color-rareza:var(--color-rara)]
+            data-[prioridad=3]:[--color-rareza:var(--color-epica)]
+            data-[prioridad=4]:[--color-rareza:var(--color-legendaria)]
+            xs:grid-cols-[1fr_auto_auto]">
+            <label class="col-start-1 row-start-1 flex min-w-0 cursor-pointer items-center gap-2">
+                <!-- Checkbox real: invisible pero accesible. "peer" deja que sus hermanos reaccionen a su estado -->
+                <input type="checkbox" class="mision-check peer absolute h-px w-px opacity-0">
+                <!-- Casilla dibujada: se dora y muestra el ✓ (::after) cuando el checkbox está marcado -->
+                <span aria-hidden="true" class="grid size-6 shrink-0 place-items-center rounded border-2 border-marino bg-white/70
+                    peer-checked:bg-linear-to-b/srgb peer-checked:from-oro-claro peer-checked:to-oro
+                    peer-checked:after:h-3 peer-checked:after:w-[0.4rem] peer-checked:after:-translate-y-px peer-checked:after:rotate-45
+                    peer-checked:after:border-r-3 peer-checked:after:border-b-3 peer-checked:after:border-marino-oscuro
+                    peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-oro"></span>
+                <span class="mision-titulo wrap-anywhere peer-checked:text-tinta/70 peer-checked:line-through"></span>
             </label>
-            <span class="mision-prioridad"></span>
-            <button type="button" class="mision-eliminar" aria-label="Eliminar misión">✕</button>
+            <span class="mision-prioridad col-start-1 row-start-2 ml-8 justify-self-start rounded-full border-2 border-(color:--color-rareza) px-2 py-[0.1rem] font-titulos text-xs leading-normal font-bold tracking-wider text-tinta uppercase
+                xs:col-start-2 xs:row-start-1 xs:ml-0"></span>
+            <button type="button" aria-label="Eliminar misión" class="mision-eliminar col-start-2 row-span-2 row-start-1 grid size-8 cursor-pointer place-items-center rounded-full border-2 border-transparent text-marino
+                hover:border-current hover:text-peligro
+                xs:col-start-3 xs:row-span-1">✕</button>
         </li>
     </template>
     <script type="module" src="src/js/app.js"></script>
