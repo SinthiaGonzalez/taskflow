@@ -20,22 +20,24 @@
 <body
     class="grid min-h-screen grid-cols-[minmax(0,40rem)] content-start justify-center gap-6 bg-radial-[circle_at_top] from-marino to-marino-oscuro px-4 py-6 font-texto text-lg leading-normal text-pergamino escritorio:grid-cols-[20rem_minmax(0,46rem)] escritorio:items-start">
     <header class="text-center escritorio:col-span-2">
-        <h1 class="mb-4 font-titulos text-4xl leading-tight font-bold text-oro">TaskFlow</h1>
+        <h1 class="mb-4 font-titulos text-4xl leading-[1.2] font-bold text-oro">TaskFlow</h1>
         <p class="my-4.5">Diario de Misiones</p>
         <p class="my-4.5">¡Por la Victoria!</p>
     </header>
     <main
         class="rounded-lg border-2 border-oro bg-pergamino p-4 text-tinta shadow-panel escritorio:col-start-2 escritorio:row-start-2 escritorio:p-6">
-        <form id="form-mision" class="form-mision">
-            <div class="campo campo-titulo">
-                <label for="titulo-mision">Nueva misión</label>
+        <form id="form-mision" class="mb-10 flex flex-wrap items-end gap-4">
+            <div class="flex grow basis-64 flex-col gap-1">
+                <label for="titulo-mision" class="font-titulos font-semibold text-marino">Nueva misión</label>
                 <input type="text" id="titulo-mision" name="titulo" placeholder="Ej.: Derrotar al dragón de la colada"
-                    maxlength="100" autocomplete="off" required>
+                    maxlength="100" autocomplete="off" required
+                    class="rounded-lg border-2 border-pergamino-oscuro bg-white/60 px-4 py-2 text-tinta">
             </div>
 
-            <div class="campo">
-                <label for="prioridad-mision">Prioridad</label>
-                <select id="prioridad-mision" name="prioridad">
+            <div class="flex flex-col gap-1">
+                <label for="prioridad-mision" class="font-titulos font-semibold text-marino">Prioridad</label>
+                <select id="prioridad-mision" name="prioridad"
+                    class="rounded-lg border-2 border-pergamino-oscuro bg-white/60 px-4 py-2 text-tinta">
                     <option value="1">Común</option>
                     <option value="2">Rara</option>
                     <option value="3">Épica</option>
@@ -43,26 +45,33 @@
                 </select>
             </div>
 
-            <button type="submit" class="boton-oro">Añadir misión</button>
+            <button type="submit"
+                class="cursor-pointer rounded-lg border-2 border-marino bg-linear-to-b/srgb from-oro-claro to-oro px-6 py-2 font-titulos font-bold text-marino-oscuro hover:brightness-110">
+                Añadir misión
+            </button>
         </form>
         <section aria-labelledby="titulo-lista">
-            <h2 id="titulo-lista" class="mb-4 font-titulos text-[1.5em] leading-tight font-bold text-marino">Mis misiones
+            <h2 id="titulo-lista" class="mb-4 font-titulos text-[1.5em] leading-[1.2] font-bold text-marino">Mis misiones
             </h2>
 
-            <nav aria-label="Filtrar misiones" class="filtros">
-                <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas</button>
-                <button type="button" class="filtro" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
-                <button type="button" class="filtro" data-filtro="completadas" aria-pressed="false">Completadas</button>
+            <!-- Las clases de los 3 filtros son iguales: el aspecto del activo lo decide aria-pressed:, que JS cambia -->
+            <nav aria-label="Filtrar misiones" class="filtros mb-6 flex flex-wrap gap-2">
+                <button type="button" data-filtro="todas" aria-pressed="true"
+                    class="cursor-pointer rounded-full border-2 border-marino px-4 py-1 font-titulos text-[0.95rem] text-marino hover:bg-marino/10 aria-pressed:bg-marino aria-pressed:text-oro-claro">Todas</button>
+                <button type="button" data-filtro="pendientes" aria-pressed="false"
+                    class="cursor-pointer rounded-full border-2 border-marino px-4 py-1 font-titulos text-[0.95rem] text-marino hover:bg-marino/10 aria-pressed:bg-marino aria-pressed:text-oro-claro">Pendientes</button>
+                <button type="button" data-filtro="completadas" aria-pressed="false"
+                    class="cursor-pointer rounded-full border-2 border-marino px-4 py-1 font-titulos text-[0.95rem] text-marino hover:bg-marino/10 aria-pressed:bg-marino aria-pressed:text-oro-claro">Completadas</button>
             </nav>
 
             <ul id="lista-misiones" class="lista-misiones"></ul>
 
-            <p id="estado-vacio" class="estado-vacio">Tu diario está vacío. ¡Añade tu primera misión!</p>
+            <p id="estado-vacio" class="my-6 text-center text-tinta/75 italic">Tu diario está vacío. ¡Añade tu primera misión!</p>
         </section>
     </main>
     <aside aria-labelledby="titulo-estadisticas"
         class="rounded-lg border-2 border-oro bg-pergamino p-4 text-tinta shadow-panel escritorio:col-start-1 escritorio:row-start-2 escritorio:p-6">
-        <h2 id="titulo-estadisticas" class="mb-4 font-titulos text-[1.5em] leading-tight font-bold text-marino">
+        <h2 id="titulo-estadisticas" class="mb-4 font-titulos text-[1.5em] leading-[1.2] font-bold text-marino">
             Estadísticas</h2>
 
         <dl class="estadisticas">
