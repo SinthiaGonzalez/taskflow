@@ -12,26 +12,31 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:wght@400;600&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="src/css/styles.css">
+    <!-- CSS generado por Tailwind a partir de src/css/input.css (npm run dev / npm run build) -->
+    <link rel="stylesheet" href="src/css/output.css">
 </head>
 
-<body>
-    <header>
-        <h1>TaskFlow</h1>
-        <p>Diario de Misiones</p>
-        <p>¡Por la Victoria!</p>
+<body
+    class="grid min-h-screen grid-cols-[minmax(0,40rem)] content-start justify-center gap-6 bg-radial-[circle_at_top] from-marino to-marino-oscuro px-4 py-6 font-texto text-lg leading-normal text-pergamino escritorio:grid-cols-[20rem_minmax(0,46rem)] escritorio:items-start">
+    <header class="text-center escritorio:col-span-2">
+        <h1 class="mb-4 font-titulos text-4xl leading-[1.2] font-bold text-oro">TaskFlow</h1>
+        <p class="my-4.5">Diario de Misiones</p>
+        <p class="my-4.5">¡Por la Victoria!</p>
     </header>
-    <main>
-        <form id="form-mision" class="form-mision">
-            <div class="campo campo-titulo">
-                <label for="titulo-mision">Nueva misión</label>
+    <main
+        class="rounded-lg border-2 border-oro bg-pergamino p-4 text-tinta shadow-panel escritorio:col-start-2 escritorio:row-start-2 escritorio:p-6">
+        <form id="form-mision" class="mb-10 flex flex-wrap items-end gap-4">
+            <div class="flex grow basis-64 flex-col gap-1">
+                <label for="titulo-mision" class="font-titulos font-semibold text-marino">Nueva misión</label>
                 <input type="text" id="titulo-mision" name="titulo" placeholder="Ej.: Derrotar al dragón de la colada"
-                    maxlength="100" autocomplete="off" required>
+                    maxlength="100" autocomplete="off" required
+                    class="rounded-lg border-2 border-pergamino-oscuro bg-white/60 px-4 py-2 text-tinta">
             </div>
 
-            <div class="campo">
-                <label for="prioridad-mision">Prioridad</label>
-                <select id="prioridad-mision" name="prioridad">
+            <div class="flex flex-col gap-1">
+                <label for="prioridad-mision" class="font-titulos font-semibold text-marino">Prioridad</label>
+                <select id="prioridad-mision" name="prioridad"
+                    class="rounded-lg border-2 border-pergamino-oscuro bg-white/60 px-4 py-2 text-tinta">
                     <option value="1">Común</option>
                     <option value="2">Rara</option>
                     <option value="3">Épica</option>
@@ -39,53 +44,89 @@
                 </select>
             </div>
 
-            <button type="submit" class="boton-oro">Añadir misión</button>
+            <button type="submit"
+                class="cursor-pointer rounded-lg border-2 border-marino bg-linear-to-b/srgb from-oro-claro to-oro px-6 py-2 font-titulos font-bold text-marino-oscuro hover:brightness-110">
+                Añadir misión
+            </button>
         </form>
         <section aria-labelledby="titulo-lista">
-            <h2 id="titulo-lista">Mis misiones</h2>
+            <h2 id="titulo-lista" class="mb-4 font-titulos text-[1.5em] leading-[1.2] font-bold text-marino">Mis misiones
+            </h2>
 
-            <nav aria-label="Filtrar misiones" class="filtros">
-                <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas</button>
-                <button type="button" class="filtro" data-filtro="pendientes" aria-pressed="false">Pendientes</button>
-                <button type="button" class="filtro" data-filtro="completadas" aria-pressed="false">Completadas</button>
+            <!-- Las clases de los 3 filtros son iguales: el aspecto del activo lo decide aria-pressed:, que JS cambia -->
+            <nav aria-label="Filtrar misiones" class="filtros mb-6 flex flex-wrap gap-2">
+                <button type="button" data-filtro="todas" aria-pressed="true"
+                    class="cursor-pointer rounded-full border-2 border-marino px-4 py-1 font-titulos text-[0.95rem] text-marino hover:bg-marino/10 aria-pressed:bg-marino aria-pressed:text-oro-claro">Todas</button>
+                <button type="button" data-filtro="pendientes" aria-pressed="false"
+                    class="cursor-pointer rounded-full border-2 border-marino px-4 py-1 font-titulos text-[0.95rem] text-marino hover:bg-marino/10 aria-pressed:bg-marino aria-pressed:text-oro-claro">Pendientes</button>
+                <button type="button" data-filtro="completadas" aria-pressed="false"
+                    class="cursor-pointer rounded-full border-2 border-marino px-4 py-1 font-titulos text-[0.95rem] text-marino hover:bg-marino/10 aria-pressed:bg-marino aria-pressed:text-oro-claro">Completadas</button>
             </nav>
 
-            <ul id="lista-misiones" class="lista-misiones"></ul>
+            <ul id="lista-misiones" class="flex flex-col gap-2"></ul>
 
-            <p id="estado-vacio" class="estado-vacio">Tu diario está vacío. ¡Añade tu primera misión!</p>
+            <p id="estado-vacio" class="my-6 text-center text-tinta/75 italic">Tu diario está vacío. ¡Añade tu primera misión!</p>
         </section>
     </main>
-    <aside aria-labelledby="titulo-estadisticas">
-        <h2 id="titulo-estadisticas">Estadísticas</h2>
+    <aside aria-labelledby="titulo-estadisticas"
+        class="rounded-lg border-2 border-oro bg-pergamino p-4 text-tinta shadow-panel escritorio:col-start-1 escritorio:row-start-2 escritorio:p-6">
+        <h2 id="titulo-estadisticas" class="mb-4 font-titulos text-[1.5em] leading-[1.2] font-bold text-marino">
+            Estadísticas</h2>
 
-        <dl class="estadisticas">
-            <div class="estadistica">
-                <dt>Total</dt>
-                <dd id="stat-total">0</dd>
+        <!-- flex-col-reverse: en el HTML va primero la etiqueta (dt), pero se pinta debajo del número (dd) -->
+        <dl class="mb-6 grid grid-cols-[repeat(3,1fr)] gap-2">
+            <div
+                class="flex flex-col-reverse items-center rounded-lg border border-pergamino-oscuro bg-white/45 p-2">
+                <dt class="text-[0.85rem]">Total</dt>
+                <dd id="stat-total" class="font-titulos text-[1.75rem] leading-[1.1] font-bold text-marino">0</dd>
             </div>
-            <div class="estadistica">
-                <dt>Pendientes</dt>
-                <dd id="stat-pendientes">0</dd>
+            <div
+                class="flex flex-col-reverse items-center rounded-lg border border-pergamino-oscuro bg-white/45 p-2">
+                <dt class="text-[0.85rem]">Pendientes</dt>
+                <dd id="stat-pendientes" class="font-titulos text-[1.75rem] leading-[1.1] font-bold text-marino">0</dd>
             </div>
-            <div class="estadistica">
-                <dt>Completadas</dt>
-                <dd id="stat-completadas">0</dd>
+            <div
+                class="flex flex-col-reverse items-center rounded-lg border border-pergamino-oscuro bg-white/45 p-2">
+                <dt class="text-[0.85rem]">Completadas</dt>
+                <dd id="stat-completadas" class="font-titulos text-[1.75rem] leading-[1.1] font-bold text-marino">0</dd>
             </div>
         </dl>
 
-        <label for="barra-progreso" class="progreso-label">Progreso</label>
-        <progress id="barra-progreso" class="barra-progreso" value="0" max="100">0%</progress>
-        <p id="texto-progreso" class="texto-progreso" aria-live="polite">0% completado</p>
+        <label for="barra-progreso" class="mb-1 block font-titulos font-semibold text-marino">Progreso</label>
+        <!-- barra-fondo: y barra-relleno: son variantes propias definidas en input.css -->
+        <progress id="barra-progreso" value="0" max="100" class="h-4 w-full appearance-none overflow-hidden rounded-full border-2 border-marino bg-white/60 align-[-0.2em]
+            barra-fondo:bg-transparent
+            barra-relleno:rounded-full barra-relleno:bg-linear-to-r/srgb barra-relleno:from-oro barra-relleno:to-oro-claro">0%</progress>
+        <p id="texto-progreso" class="mt-1 text-center italic" aria-live="polite">0% completado</p>
     </aside>
+    <!--
+        Plantilla de una misión. Las clases mision, mision-check, mision-titulo, mision-prioridad
+        y mision-eliminar son "ganchos" para el JavaScript: no dan estilo, pero no se pueden borrar.
+        Móvil: 2 columnas (título y rareza apilados, ✕ a la derecha). Desde xs: 3 columnas en una fila.
+    -->
     <template id="plantilla-mision">
-        <li class="mision">
-            <label class="mision-label">
-                <input type="checkbox" class="mision-check">
-                <span class="mision-casilla" aria-hidden="true"></span>
-                <span class="mision-titulo"></span>
+        <li class="mision grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 rounded-lg border border-l-6 border-pergamino-oscuro border-l-(color:--color-rareza) bg-white/45 px-4 py-2
+            [--color-rareza:var(--color-comun)]
+            data-[prioridad=2]:[--color-rareza:var(--color-rara)]
+            data-[prioridad=3]:[--color-rareza:var(--color-epica)]
+            data-[prioridad=4]:[--color-rareza:var(--color-legendaria)]
+            xs:grid-cols-[1fr_auto_auto]">
+            <label class="col-start-1 row-start-1 flex min-w-0 cursor-pointer items-center gap-2">
+                <!-- Checkbox real: invisible pero accesible. "peer" deja que sus hermanos reaccionen a su estado -->
+                <input type="checkbox" class="mision-check peer absolute h-px w-px opacity-0">
+                <!-- Casilla dibujada: se dora y muestra el ✓ (::after) cuando el checkbox está marcado -->
+                <span aria-hidden="true" class="grid size-6 shrink-0 place-items-center rounded border-2 border-marino bg-white/70
+                    peer-checked:bg-linear-to-b/srgb peer-checked:from-oro-claro peer-checked:to-oro
+                    peer-checked:after:h-3 peer-checked:after:w-[0.4rem] peer-checked:after:-translate-y-px peer-checked:after:rotate-45
+                    peer-checked:after:border-r-3 peer-checked:after:border-b-3 peer-checked:after:border-marino-oscuro
+                    peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-oro"></span>
+                <span class="mision-titulo wrap-anywhere peer-checked:text-tinta/70 peer-checked:line-through"></span>
             </label>
-            <span class="mision-prioridad"></span>
-            <button type="button" class="mision-eliminar" aria-label="Eliminar misión">✕</button>
+            <span class="mision-prioridad col-start-1 row-start-2 ml-8 justify-self-start rounded-full border-2 border-(color:--color-rareza) px-2 py-[0.1rem] font-titulos text-xs leading-normal font-bold tracking-wider text-tinta uppercase
+                xs:col-start-2 xs:row-start-1 xs:ml-0"></span>
+            <button type="button" aria-label="Eliminar misión" class="mision-eliminar col-start-2 row-span-2 row-start-1 grid size-8 cursor-pointer place-items-center rounded-full border-2 border-transparent text-marino
+                hover:border-current hover:text-peligro
+                xs:col-start-3 xs:row-span-1">✕</button>
         </li>
     </template>
     <script type="module" src="src/js/app.js"></script>

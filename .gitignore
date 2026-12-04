@@ -8,6 +8,9 @@ Thumbs.db
 # Dependencias
 node_modules/
 
+# CSS generado por Tailwind (se crea con npm run dev / npm run build)
+src/css/output.css
+
 # variables de entorno
 .env    
 

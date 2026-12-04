@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Entrada de Tailwind CSS.
+   Este archivo lo escribimos nosotros; output.css lo genera Tailwind
+   (npm run dev / npm run build) y es el que enlaza index.html.
+   ========================================================================== */
+@import "tailwindcss";
+
+/* ==========================================================================
+   TEMA — sistema de diseño del Diario de Misiones
+   Cada variable crea clases nuevas automáticamente:
+     --color-oro       → bg-oro, text-oro, border-oro...
+     --font-titulos    → font-titulos
+     --shadow-panel    → shadow-panel
+   Los espaciados (p-1, p-2, p-4, p-6, p-10) y los bordes redondeados
+   (rounded-lg = 8px) ya vienen en Tailwind y coinciden con los que usábamos.
+   ========================================================================== */
+@theme {
+  /* Colores principales */
+  --color-marino: #13234a;
+  --color-marino-oscuro: #0b1630;
+  --color-oro: #c9a33a;
+  --color-oro-claro: #e9cf7a;
+  --color-pergamino: #f2e4c2;
+  --color-pergamino-oscuro: #dcc797;
+  --color-tinta: #2e1f0f;
+  --color-plata: #b9c1cc;
+  --color-peligro: #9b1c1c;
+
+  /* Colores de rareza (prioridad) */
+  --color-comun: #8f8f8f;
+  --color-rara: #2f7fd8;
+  --color-epica: #9b4fd6;
+  --color-legendaria: #e07b1f;
+
+  /* Tipografías */
+  --font-titulos: "Cinzel", Georgia, serif;
+  --font-texto: "Crimson Pro", Georgia, serif;
+
+  /* Sombras */
+  --shadow-panel: 0 4px 12px rgb(0 0 0 / 0.35);
+
+  /* Puntos de corte propios (los mismos que usaba el CSS original)
+     → prefijos xs: y escritorio: en las clases */
+  --breakpoint-xs: 30rem;
+  --breakpoint-escritorio: 56rem;
+}
+
+/* ==========================================================================
+   VARIANTES PROPIAS — para las partes internas de <progress>
+   Cada navegador las llama distinto, así que una variante agrupa los dos
+   nombres y en el HTML basta con escribir barra-relleno:bg-oro, etc.
+   ========================================================================== */
+@custom-variant barra-fondo (&::-webkit-progress-bar);
+@custom-variant barra-relleno {
+  /* Chrome, Edge y Safari */
+  &::-webkit-progress-value {
+    @slot;
+  }
+  /* Firefox */
+  &::-moz-progress-bar {
+    @slot;
+  }
+}
+
+/* ==========================================================================
+   BASE — estilos globales que no se pueden poner como clase en un elemento
+   ========================================================================== */
+@layer base {
+  /* Contorno de foco del teclado para cualquier elemento */
+  :focus-visible {
+    outline: 3px solid var(--color-oro-claro);
+    outline-offset: 2px;
+  }
+}
