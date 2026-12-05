@@ -32,6 +32,10 @@
   --color-epica: #9b4fd6;
   --color-legendaria: #e07b1f;
 
+  /* Madera: fondo de la zona del formulario y las misiones (escritorio) */
+  --color-madera: #4a3220;
+  --color-madera-oscura: #120a04;
+
   /* Azul real del panel de estadísticas */
   --color-azul-real: #24468f;
 
@@ -162,13 +166,164 @@
   background-clip: padding-box;
 }
 
-/* Pergamino enrollado: con "fill" el centro de la imagen también se pinta (es el papel).
-   Los cortes laterales (120) guardan los rodillos para que no se estiren. */
+/* --- Botón con marco dorado y relleno azul biselado ---
+   marco-boton.webp mide 1968×959. Cortes: 190 arriba/abajo y 250 a los lados
+   (incluyen los chaflanes de dentro). Se dibuja al 4,8 %: 9px y 12px.
+   La gema de cada lado está en la franja central, que se estira con el alto:
+   con 46px de alto (h-[46px] en el botón) la imagen mantiene su proporción.
+   - El azul es el fondo del propio botón, recortado al hueco del marco: su borde
+     transparente (6px / 10px) es el grosor del marco hasta el hueco.
+   - El marco va en ::after, ENCIMA del azul, y tapa las esquinas del rectángulo azul.
+   - Bisel: sombras inset, luz arriba y a la izquierda, sombra abajo y a la derecha. */
+@utility boton-marco {
+  position: relative;
+  border: solid transparent;
+  border-width: 6px 10px;
+  background: linear-gradient(to bottom, #5b8ee8, #2a55b8 45%, #183a8a 55%, #102a66) padding-box;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.45),
+    inset 2px 0 0 rgb(255 255 255 / 0.2),
+    inset 0 -3px 0 rgb(0 0 0 / 0.45),
+    inset -2px 0 0 rgb(0 0 0 / 0.3);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+
+  &::after {
+    content: "";
+    position: absolute;
+    /* absolute se mide desde dentro del borde: lo saco hasta el borde exterior */
+    inset: -6px -10px;
+    border: solid transparent;
+    border-width: 9px 12px;
+    border-image: url("../../assets/img/marcos/marco-boton.webp") 190 250 / 9px 12px stretch;
+    pointer-events: none;
+  }
+}
+
+/* --- Marco de piedra con esquinas doradas (pestañas de filtro) ---
+   marco-piedra-oro.webp mide 1600×529. Cortes: 215 arriba/abajo y 265 a los lados,
+   justo después de los adornos dorados, para que nunca se estiren.
+   Se dibuja al 7 %: 15px y 19px. El marco va en ::after, encima del fondo de la pestaña,
+   así no cambia el tamaño ni el padding del botón.
+   Bisel (respeta el color de cada pestaña, que lo pone bg-*):
+   - background-image: velo blanco arriba y negro abajo ENCIMA del color de fondo = volumen.
+   - sombras inset de 7px: los primeros ~4px quedan bajo el aro de piedra del marco,
+     así que se ve un filo de luz arriba/izquierda y de sombra abajo/derecha. */
+@utility marco-pestana {
+  position: relative;
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0) 45%, rgb(0 0 0 / 0) 55%, rgb(0 0 0 / 0.3));
+  box-shadow:
+    inset 0 7px 0 -1px rgb(255 255 255 / 0.3),
+    inset 7px 0 0 -1px rgb(255 255 255 / 0.15),
+    inset 0 -7px 0 -1px rgb(0 0 0 / 0.4),
+    inset -7px 0 0 -1px rgb(0 0 0 / 0.3);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: solid transparent;
+    border-width: 15px 19px;
+    border-image: url("../../assets/img/marcos/marco-piedra-oro.webp") 215 265 / 15px 19px stretch;
+    pointer-events: none;
+  }
+}
+
+/* --- Riel dorado de las pestañas (riel.webp) ---
+   Va en el ::after del contenedor de pestañas: las pestañas se apoyan en él.
+   bottom: -11px + height: 12px = empieza 1px por encima de la base de las pestañas (las toca).
+   z-index 2: por encima de las pestañas normales (1) y por debajo de la activa (3),
+   que lleva la flecha (flecha.webp, ver flecha-riel).
+   riel.webp y flecha.webp salen de la misma imagen, así su relieve coincide exactamente. */
+@utility barra-pestanas {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -11px;
+    height: 12px;
+    background: url("../../assets/img/marcos/riel.webp") center / 100% 100% no-repeat;
+    filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.7));
+    z-index: 2;
+    pointer-events: none;
+  }
+}
+
+/* --- Flecha del riel bajo la pestaña activa ---
+   flecha.webp lleva arriba un trozo de riel con los extremos difuminados: su top
+   tiene que coincidir con el del riel (1px por encima de la base de la pestaña).
+   Mide 4,5 veces el alto del riel de ancho y 2 veces de alto: riel de 12px → 54×24px.
+   Si cambias el alto del riel, cambia la flecha en proporción. */
+@utility flecha-riel {
+  &::before {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 50%;
+    width: 54px;
+    height: 24px;
+    translate: -50% 0;
+    background: url("../../assets/img/marcos/flecha.webp") center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+}
+
+/* --- Barra de scroll dorada (lista de misiones) ---
+   Chrome, Edge y Safari dejan dibujar el scroll con ::-webkit-scrollbar-*:
+   - thumb (la barra que se mueve): 3 imágenes apiladas como fondos.
+     Los extremos en punta (scroll-barra-arriba / -abajo) se pegan arriba y abajo sin deformarse;
+     el centro se estira entre ellos (empieza a 14px y mide el total menos 24px = 14 + 10 de los extremos).
+   - button (las puntas fijas): solo uno arriba (start:decrement) y uno abajo (end:increment).
+   - track (el carril): un surco oscuro.
+   Firefox no admite esas reglas: allí se usa scrollbar-color (el @supports del final).
+   OJO: si se pone scrollbar-color en Chrome, ignora todo lo de ::-webkit-scrollbar. */
+@utility scroll-dorado {
+  &::-webkit-scrollbar {
+    width: 16px;
+  }
+  &::-webkit-scrollbar-track {
+    background: rgb(0 0 0 / 0.35);
+    border-radius: 8px;
+    box-shadow: inset 0 0 3px rgb(0 0 0 / 0.6);
+  }
+  &::-webkit-scrollbar-thumb {
+    min-height: 40px;
+    background:
+      url("../../assets/img/marcos/scroll-barra-arriba.webp") top / 100% auto no-repeat,
+      url("../../assets/img/marcos/scroll-barra-abajo.webp") bottom / 100% auto no-repeat,
+      url("../../assets/img/marcos/scroll-barra-centro.webp") 0 14px / 100% calc(100% - 24px) no-repeat;
+  }
+  &::-webkit-scrollbar-button:vertical:start:decrement {
+    display: block;
+    height: 20px;
+    background: url("../../assets/img/marcos/scroll-punta-arriba.webp") center / 100% auto no-repeat;
+  }
+  &::-webkit-scrollbar-button:vertical:end:increment {
+    display: block;
+    height: 20px;
+    background: url("../../assets/img/marcos/scroll-punta-abajo.webp") center / 100% auto no-repeat;
+  }
+  /* Chrome puede pintar un segundo par de botones: se ocultan */
+  &::-webkit-scrollbar-button:vertical:start:increment,
+  &::-webkit-scrollbar-button:vertical:end:decrement {
+    display: none;
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-color: var(--color-oro) transparent;
+  }
+}
+
+/* Pergamino enrollado (imagen de 1600×529): con "fill" el centro de la imagen también se pinta (es el papel).
+   Cortes: 105 arriba/abajo (pomos de los rodillos + borde del papel con su línea) y 115 a los lados
+   (los rodillos). En pantalla se dibujan a la MISMA escala (32/105 ≈ 35/115 ≈ 0,3): 32px y 35px,
+   así las esquinas no se deforman. Solo se estira el centro de los rodillos y del papel. */
 @utility pergamino {
   border-style: solid;
   border-color: transparent;
-  border-width: 1.25rem 2.75rem;
-  border-image: url("../../assets/img/marcos/pergamino.webp") 80 120 fill / 1.25rem 2.75rem stretch;
+  border-width: 32px 35px;
+  border-image: url("../../assets/img/marcos/pergamino.webp") 105 115 fill / 32px 35px stretch;
 }
 
 /* --- Anillo de progreso del medallón ---
