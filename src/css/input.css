@@ -93,17 +93,49 @@
    Sintaxis: url  corte(px de la imagen)  /  ancho en pantalla
    background-clip: padding-box hace que el fondo no asome por fuera del marco. */
 
-/* --- Marco de piedra (marco-piedra.svg) ---
-   Es un SVG: una imagen hecha de formas y degradados, no de píxeles,
-   así que se ve nítida a cualquier tamaño.
-   border-image la corta en 9 trozos a 150 unidades de cada borde del SVG:
-   las esquinas se pegan tal cual y los lados se estiran. Se usa en móvil.
-   El fondo NO va aquí: cada elemento pone el suyo con clases (bg-linear-to-b...).
-   Los fondos de Tailwind se pintan por defecto también debajo del borde
-   (border-box), así no asoma el fondo de la página por el filo interior del marco. */
-@utility marco-piedra {
-  border: 2rem solid transparent;
-  border-image: url("../../assets/img/marcos/marco-piedra.svg") 150 / 2rem stretch;
+/* --- Marco de piedra de móvil ---
+   La misma piedra que en escritorio (marco-ventanas + panel-hundido), pero con
+   una sola "ventana" que ocupa todo el panel. De fuera hacia dentro:
+     - border  (--marco)  = bisel exterior (piedra-borde-recta.webp)
+     - ::before (--borde) = anillo de cara lisa de piedra (piedra-cara.webp).
+       La máscara con "exclude" resta el content-box a la caja entera: solo queda el anillo.
+     - ::after  (--hueco) = el borde hundido (piedra-hueco.webp) con el filo dorado
+       y la sombra interior, igual que panel-hundido.
+   El padding = cara + hueco, así el contenido empieza justo dentro del filo dorado.
+   El fondo azul lo pone el propio elemento con clases (bg-linear-to-b...). */
+@utility marco-movil {
+  --marco: 14px;
+  --borde: 6px;
+  --hueco: 8px;
+  position: relative;
+  border: var(--marco) solid transparent;
+  border-image: url("../../assets/img/marcos/piedra-borde-recta.webp") 56 / var(--marco) stretch;
+  padding: calc(var(--borde) + var(--hueco));
+  background-clip: padding-box;
+  box-shadow: none;
+  filter: drop-shadow(0 12px 20px rgb(0 0 0 / 0.6));
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: var(--borde);
+    background: url("../../assets/img/marcos/piedra-cara.webp") center / cover;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: var(--borde);
+    border: var(--hueco) solid transparent;
+    border-image: url("../../assets/img/marcos/piedra-hueco.webp") 56 / var(--hueco) stretch;
+    box-shadow:
+      inset 0 0 0 2px #c9a24a,
+      inset 2px 4px 8px rgb(0 0 0 / 0.55);
+    pointer-events: none;
+  }
 }
 
 /* --- Marco con "ventanas" (escritorio) ---
@@ -217,13 +249,15 @@
     inset 0 -7px 0 -1px rgb(0 0 0 / 0.4),
     inset -7px 0 0 -1px rgb(0 0 0 / 0.3);
 
+  /* --pestana-y / --pestana-x: tamaño del marco. En móvil se reduce con
+     max-escritorio:[--pestana-x:...] para que las tres pestañas quepan. */
   &::after {
     content: "";
     position: absolute;
     inset: 0;
     border: solid transparent;
-    border-width: 15px 19px;
-    border-image: url("../../assets/img/marcos/marco-piedra-oro.webp") 215 265 / 15px 19px stretch;
+    border-width: var(--pestana-y, 15px) var(--pestana-x, 19px);
+    border-image: url("../../assets/img/marcos/marco-piedra-oro.webp") 215 265 / var(--pestana-y, 15px) var(--pestana-x, 19px) stretch;
     pointer-events: none;
   }
 }
@@ -324,6 +358,38 @@
   border-color: transparent;
   border-width: 32px 35px;
   border-image: url("../../assets/img/marcos/pergamino.webp") 105 115 fill / 32px 35px stretch;
+}
+
+/* ==========================================================================
+   PIEZAS DE MÓVIL — se usan con el prefijo max-escritorio:
+   ========================================================================== */
+
+/* Barra de XP con los extremos en punta, como una hoja de espada.
+   clip-path recorta la caja con un polígono de 6 puntos (punta izquierda → arriba → punta derecha → abajo). */
+@utility punta-espada {
+  clip-path: polygon(0.6rem 0, calc(100% - 0.6rem) 0, 100% 50%, calc(100% - 0.6rem) 100%, 0.6rem 100%, 0 50%);
+}
+
+/* Orbe mágico junto al porcentaje: conic-gradient hace el remolino de azules,
+   el primer radial-gradient el reflejo de luz y el segundo oscurece el borde (volumen). */
+@utility orbe {
+  border: 3px solid var(--color-oro);
+  background:
+    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.85), transparent 25%),
+    radial-gradient(circle, transparent 45%, rgb(5 20 60 / 0.7)),
+    conic-gradient(from 40deg, #1e88e5, #8fdcff, #1e5fc8, #4fc3f7, #1e88e5);
+  box-shadow:
+    0 0 0 1px #5a420f,
+    0 0 12px rgb(79 195 247 / 0.8),
+    inset 0 0 8px rgb(0 0 0 / 0.5);
+}
+
+/* Misión completada: marco de oro más grueso y con resplandor dorado */
+@utility marco-oro-brillo {
+  border: 0.65rem solid transparent;
+  border-image: url("../../assets/img/marcos/marco-oro-gemas.webp") 130 / 2.4rem stretch;
+  background-clip: padding-box;
+  filter: drop-shadow(0 0 6px rgb(233 207 122 / 0.6));
 }
 
 /* --- Anillo de progreso del medallón ---

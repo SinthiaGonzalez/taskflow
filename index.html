@@ -20,7 +20,8 @@
 <body class="min-h-screen fondo-reino px-3 py-6 font-texto text-lg leading-normal text-pergamino escritorio:px-6 escritorio:py-10">
     <!--
         Contenedor de la app.
-        Móvil: un único marco de piedra con todo en una columna (cabecera → estadísticas → misiones).
+        Móvil (marco-movil): un único marco de piedra con todo en una columna (cabecera → estadísticas → misiones).
+        mt-12 deja sitio arriba al escudo de la cabecera, que sobresale del marco.
         Escritorio (marco-ventanas): el contenedor ES la pieza de piedra. Su borde es el bisel
         exterior, su padding la cara de piedra alrededor de los paneles y su gap la división.
         Los dos paneles (estadísticas | cabecera + misiones) son "ventanas" hundidas en ella
@@ -28,20 +29,24 @@
         Esquineros: gema arriba y abajo a la izquierda y abajo a la derecha; águila arriba a la
         derecha y arriba a la izquierda del panel de misiones. Van dentro de cada panel.
     -->
-    <div class="relative mx-auto grid max-w-md grid-cols-1 bg-linear-to-b from-marino to-marino-oscuro shadow-marco max-escritorio:marco-piedra
+    <div class="relative mx-auto grid max-w-md grid-cols-1 bg-linear-to-b from-marino to-marino-oscuro shadow-marco max-escritorio:mt-12 max-escritorio:marco-movil
         escritorio:max-w-6xl escritorio:marco-ventanas">
 
         <!-- Estadísticas: ventana izquierda en escritorio, franja compacta en móvil -->
+        <!-- Móvil: franja hundida (más oscura, con sombra interior) para la XP y los contadores -->
         <aside aria-labelledby="titulo-estadisticas" class="order-2 mt-4 flex flex-col gap-4 border-y-2 border-oro/40 px-2 py-4
+            max-escritorio:mt-1 max-escritorio:gap-3 max-escritorio:rounded-md max-escritorio:border-2 max-escritorio:border-oro/30 max-escritorio:bg-marino-oscuro/70 max-escritorio:px-3 max-escritorio:py-3 max-escritorio:shadow-[inset_0_2px_8px_rgb(0_0_0/0.6)]
             escritorio:order-none escritorio:col-start-1 escritorio:row-start-1 escritorio:mt-0 escritorio:gap-5 escritorio:panel-hundido escritorio:bg-linear-to-b escritorio:from-azul-real escritorio:to-marino escritorio:px-4 escritorio:pt-6 escritorio:pb-2">
 
-            <!-- Esquineros de este panel, sobre las esquinas exteriores del marco (solo escritorio).
+            <!-- Esquineros de este panel, sobre las esquinas exteriores del marco.
                  -top-7 / -left-7 / -bottom-7 los sacan del panel hasta el borde del marco; w-40 es su tamaño.
-                 La imagen es la esquina de arriba a la izquierda; con scale negativo se voltea en espejo. -->
+                 La imagen es la esquina de arriba a la izquierda; con scale negativo se voltea en espejo.
+                 El de abajo también se ve en móvil (más pequeño): allí el <aside> no tiene position,
+                 así que se coloca respecto al contenedor y cae en su esquina inferior izquierda. -->
             <img src="assets/img/marcos/esquinero-gema.webp" alt="" width="392" height="400" aria-hidden="true"
                 class="pointer-events-none absolute -top-7 -left-7 z-10 hidden w-40 escritorio:block">
             <img src="assets/img/marcos/esquinero-gema.webp" alt="" width="392" height="400" aria-hidden="true"
-                class="pointer-events-none absolute -bottom-7 -left-7 z-10 hidden w-40 -scale-y-100 escritorio:block">
+                class="pointer-events-none absolute -bottom-5 -left-5 z-10 w-20 -scale-y-100 escritorio:-bottom-7 escritorio:-left-7 escritorio:w-40">
             <h2 id="titulo-estadisticas"
                 class="sr-only font-titulos text-[1.6rem] leading-tight font-bold text-oro [text-shadow:0_2px_4px_rgb(0_0_0/0.6)] escritorio:not-sr-only escritorio:text-center">
                 Estadísticas</h2>
@@ -49,29 +54,37 @@
             <!-- Barra de experiencia (XP): visible en móvil; en escritorio la sustituye el anillo -->
             <div class="flex items-center gap-2 escritorio:sr-only">
                 <span aria-hidden="true"
-                    class="grid size-8 shrink-0 place-items-center rounded-full border-2 border-plata bg-marino-oscuro font-titulos text-xs font-bold text-pergamino">XP</span>
+                    class="grid size-9 shrink-0 place-items-center rounded-full border-2 border-plata bg-radial from-azul-real to-marino-oscuro font-titulos text-xs font-bold text-pergamino shadow-panel">XP</span>
                 <label for="barra-progreso" class="sr-only">Progreso</label>
-                <!-- barra-fondo: y barra-relleno: son variantes propias definidas en input.css -->
-                <progress id="barra-progreso" value="0" max="100" class="h-4 w-full appearance-none overflow-hidden rounded-full border-2 border-plata bg-marino-oscuro
-                    barra-fondo:bg-transparent
-                    barra-relleno:rounded-full barra-relleno:bg-linear-to-r/srgb barra-relleno:from-rara barra-relleno:to-brillo">0%</progress>
+                <!--
+                    Hoja de espada: el <div> es el marco metálico (degradado gris) y la <progress> va dentro,
+                    3px más pequeña. Los dos se recortan en punta con punta-espada (input.css).
+                    barra-fondo: y barra-relleno: son variantes propias definidas en input.css.
+                -->
+                <div class="grow punta-espada bg-linear-to-b from-plata via-[#6b7380] to-[#2b3038] p-[3px]">
+                    <progress id="barra-progreso" value="0" max="100" class="block h-3.5 w-full appearance-none punta-espada bg-marino-oscuro
+                        barra-fondo:bg-transparent
+                        barra-relleno:bg-linear-to-r barra-relleno:from-[#1e88e5] barra-relleno:to-[#4fc3f7] barra-relleno:shadow-[inset_0_2px_0_rgb(255_255_255/0.5)]">0%</progress>
+                </div>
             </div>
 
             <div class="flex items-center justify-between gap-4 escritorio:flex-col escritorio:gap-5">
                 <!-- Medallón con anillo de progreso. El JS cambia --progreso (0–100) en este elemento -->
                 <div id="medallon-progreso"
-                    class="flex items-center gap-3 escritorio:relative escritorio:block escritorio:aspect-square escritorio:w-64 escritorio:max-w-full">
-                    <div aria-hidden="true" class="relative size-16 shrink-0 escritorio:absolute escritorio:inset-0 escritorio:size-full">
+                    class="flex items-center gap-3 max-[22rem]:gap-1.5 escritorio:relative escritorio:block escritorio:aspect-square escritorio:w-64 escritorio:max-w-full">
+                    <!-- Móvil: orbe azul con marco dorado. Escritorio: medallón del león con el anillo de progreso -->
+                    <div aria-hidden="true" class="relative size-12 shrink-0 max-[22rem]:size-10 escritorio:absolute escritorio:inset-0 escritorio:size-full">
+                        <span class="absolute inset-0 rounded-full orbe escritorio:hidden"></span>
                         <img src="assets/img/emblemas/medallon-leon-piedra.webp" alt="" width="512" height="512"
-                            class="absolute inset-0 size-full">
-                        <div class="absolute inset-[17%] rounded-full anillo-progreso"></div>
+                            class="absolute inset-0 size-full max-escritorio:hidden">
+                        <div class="absolute inset-[17%] rounded-full anillo-progreso max-escritorio:hidden"></div>
                     </div>
                     <!-- Texto del medallón: al lado en móvil; encima del león (que se ve detrás, oscurecido) en escritorio -->
                     <p aria-hidden="true" class="leading-tight
                         escritorio:absolute escritorio:inset-[22%] escritorio:flex escritorio:flex-col escritorio:items-center escritorio:justify-center escritorio:rounded-full escritorio:bg-marino-oscuro/45 escritorio:text-center escritorio:[text-shadow:0_2px_4px_rgb(0_0_0/0.8)]">
                         <span id="porcentaje-progreso"
-                            class="block font-titulos text-3xl font-bold text-oro-claro escritorio:text-5xl">0%</span>
-                        <span class="text-base font-semibold escritorio:font-titulos escritorio:text-lg escritorio:text-oro-claro">Completado</span>
+                            class="block font-titulos text-3xl font-bold text-pergamino max-[22rem]:text-2xl escritorio:text-5xl escritorio:text-oro-claro">0%</span>
+                        <span class="font-titulos text-sm font-semibold text-oro-claro max-[22rem]:text-xs escritorio:text-lg">Completado</span>
                         <span class="hidden font-titulos text-sm text-pergamino escritorio:block">
                             <span id="total-medallon">0</span> Misiones Totales</span>
                     </p>
@@ -82,16 +95,18 @@
                     Móvil: solo se ve el total (pendientes y completadas ya salen en las pestañas).
                     Escritorio: el total va dentro del medallón y se ven las filas de pendientes y completadas.
                     En un <dl> solo pueden ir <dt> y <dd>, así que los iconos van dentro del <dt>.
-                    El <dt> lleva "contents" para que su icono y su texto se puedan ordenar por separado con order-*.
+                    El <dt> lleva "contents" para que su icono y su texto se puedan colocar por separado.
+                    Total de móvil: cuadrícula de 2 columnas → número arriba, "Misiones" debajo y el icono a la derecha.
+                    max-[22rem]: = pantallas de menos de 352px (móviles muy pequeños): todo un poco más pequeño y sin icono.
                 -->
                 <dl class="flex flex-col gap-3 escritorio:w-full">
-                    <div class="flex items-center gap-2 escritorio:sr-only">
+                    <div class="grid grid-cols-[auto_auto] items-center gap-x-2 escritorio:sr-only">
                         <dt class="contents">
                             <img src="assets/img/emblemas/espadas-escudo.webp" alt="" width="512" height="512"
-                                class="order-3 size-10">
-                            <span class="order-2 leading-tight">Misiones</span>
+                                class="col-start-2 row-span-2 row-start-1 size-11 max-[22rem]:hidden">
+                            <span class="col-start-1 row-start-2 text-center font-titulos text-sm leading-tight font-semibold text-oro-claro max-[22rem]:text-xs">Misiones</span>
                         </dt>
-                        <dd id="stat-total" class="order-1 font-titulos text-3xl font-bold text-oro-claro">0</dd>
+                        <dd id="stat-total" class="col-start-1 row-start-1 text-center font-titulos text-3xl leading-none font-bold text-pergamino max-[22rem]:text-2xl">0</dd>
                     </div>
                     <div class="hidden items-center gap-2 rounded-full border border-oro/40 bg-marino-oscuro/70 py-1 pr-3 pl-1 shadow-panel escritorio:flex">
                         <dt class="contents">
@@ -134,17 +149,25 @@
         <div class="contents escritorio:col-start-2 escritorio:row-start-1 escritorio:block escritorio:panel-hundido
             escritorio:bg-linear-to-b escritorio:from-marino escritorio:to-marino-oscuro escritorio:p-4">
 
-            <!-- Esquineros de este panel (solo escritorio): águila arriba a la izquierda y a la derecha, gema abajo a la derecha.
+            <!-- Esquineros de este panel: águila arriba a la izquierda y a la derecha (solo escritorio), gema abajo a la derecha.
                  El águila de la izquierda no lleva scale: la imagen ya está dibujada para esa esquina.
+                 En móvil las águilas no hacen falta: las garras plateadas de la cabecera ocupan esas esquinas.
                  Para moverlos o cambiar su tamaño: -top / -left / -right / -bottom y w-40. -->
             <img src="assets/img/marcos/esquinero-aguila.webp" alt="" width="390" height="400" aria-hidden="true"
                 class="pointer-events-none absolute -top-6 -left-3 z-10 hidden w-40 escritorio:block">
             <img src="assets/img/marcos/esquinero-aguila.webp" alt="" width="390" height="400" aria-hidden="true"
                 class="pointer-events-none absolute -top-6 -right-5 z-10 hidden w-40 -scale-x-100 escritorio:block">
             <img src="assets/img/marcos/esquinero-gema.webp" alt="" width="392" height="400" aria-hidden="true"
-                class="pointer-events-none absolute -right-7 -bottom-7 z-10 hidden w-40 -scale-100 escritorio:block">
+                class="pointer-events-none absolute -right-5 -bottom-5 z-10 w-20 -scale-100 escritorio:-right-7 escritorio:-bottom-7 escritorio:w-40">
 
+            <!--
+                Móvil: la cabecera es tan ancha como TODO el panel (-mx-7 = 28px = bisel + piedra)
+                y sube con margen negativo: el 1,75rem atraviesa el marco y el 20 % (los % de margen
+                se miden sobre el ANCHO) sube el escudo hasta que la barra de la imagen queda sobre
+                el borde de arriba. relative z-20 la pone por encima del marco.
+            -->
             <header class="order-1 px-2 pt-2 text-center
+                max-escritorio:relative max-escritorio:z-20 max-escritorio:-mx-7 max-escritorio:-mt-[calc(1.75rem+20%)] max-escritorio:px-0 max-escritorio:pt-0
                 escritorio:-mx-4 escritorio:-mt-4 escritorio:border-b-2 escritorio:border-oro/50 escritorio:bg-linear-to-b escritorio:from-marino-oscuro escritorio:to-marino escritorio:px-6 escritorio:py-4">
                 <!--
                     Móvil: marco de la cabecera con el escudo. Las medidas en % salen de la propia imagen:
@@ -153,17 +176,22 @@
                     Escritorio: se oculta (escritorio:hidden) y en su lugar se ve la franja de texto de abajo.
                     Lo que está oculto con display:none no lo leen los lectores de pantalla, así que solo hay un <h1> a la vez.
                 -->
-                <div class="relative mx-auto aspect-[1600/791] w-full max-w-md escritorio:hidden">
+                <div class="relative mx-auto aspect-[1600/791] w-full escritorio:hidden">
                     <!-- Fondo oscuro dentro del hueco del marco (va detrás de la imagen) -->
                     <div aria-hidden="true"
-                        class="absolute inset-x-[6%] top-[48%] bottom-[19%] rounded-[2rem] bg-marino-oscuro/85"></div>
+                        class="absolute inset-x-[6%] top-[48%] bottom-[19%] rounded-[2rem] bg-linear-to-b from-azul-real to-marino-oscuro"></div>
                     <img src="assets/img/marcos/cabecera-escudo.webp" alt="" width="1600" height="791"
                         class="absolute inset-0 size-full">
+                    <!--
+                        Título con degradado dorado: el degradado es el FONDO del <h1>, y bg-clip-text
+                        lo recorta con la forma de las letras (text-transparent deja ver ese fondo).
+                        La sombra va con drop-shadow (filter), porque text-shadow se pintaría encima del degradado.
+                        clamp(mín, ideal, máx): el tamaño crece con el ancho de pantalla (vw) sin pasarse.
+                    -->
                     <h1
-                        class="absolute inset-x-[10%] top-[55%] bottom-[19%] grid place-items-center font-titulos text-3xl leading-[1.2] font-bold text-oro xs:text-4xl">
-                        TaskFlow</h1>
+                        class="absolute inset-x-[8%] top-[55%] bottom-[19%] grid place-items-center bg-linear-to-b from-[#fff3c4] via-oro-claro to-[#a87a1e] bg-clip-text font-titulos text-[clamp(1rem,5.4vw,1.75rem)] leading-tight font-bold whitespace-nowrap text-transparent drop-shadow-[0_2px_2px_rgb(0_0_0/0.9)]">
+                        Misiones de la Alianza</h1>
                 </div>
-                <p class="-mt-3 font-titulos text-lg font-semibold tracking-wide text-oro-claro escritorio:hidden">Diario de Misiones</p>
 
                 <!-- Escritorio: franja con el título; las águilas de las esquinas son las del panel -->
                 <h1 class="hidden font-titulos text-4xl leading-tight font-bold text-oro [text-shadow:0_2px_4px_rgb(0_0_0/0.7)] escritorio:block">
@@ -177,24 +205,29 @@
                 devuelven ese espacio por dentro, así el contenido se queda en el mismo sitio.
             -->
             <main class="order-3 px-1 pt-4 pb-2 escritorio:-mx-4 escritorio:-mb-4 escritorio:bg-linear-to-b escritorio:from-madera escritorio:to-madera-oscura escritorio:px-5 escritorio:pt-2 escritorio:pb-6">
-                <!-- Formulario sobre un pergamino enrollado -->
+                <!--
+                    Formulario sobre un pergamino enrollado.
+                    Móvil: fila 1 = campo + botón Añadir (order-2); fila 2 = la prioridad a lo ancho (order-3 + basis-full).
+                    order solo cambia dónde se VE: en el HTML (y con el tabulador) el orden sigue siendo campo → prioridad → botón.
+                -->
                 <form id="form-mision" class="flex flex-wrap items-center gap-2 pergamino text-tinta escritorio:py-6 ">
                     <label for="titulo-mision" class="sr-only">Nueva misión</label>
                     <input type="text" id="titulo-mision" name="titulo" placeholder="Nueva misión..." maxlength="100"
                         autocomplete="off" required
-                        class="min-w-0 grow basis-full bg-transparent px-1 py-1 font-titulos text-lg text-tinta placeholder:text-tinta/70 xs:basis-0">
+                        class="min-w-0 grow basis-0 bg-transparent px-1 py-1 font-titulos text-lg text-tinta placeholder:text-tinta/70 max-[22rem]:text-base">
 
                     <label for="prioridad-mision" class="sr-only">Prioridad</label>
                     <select id="prioridad-mision" name="prioridad"
-                        class="grow rounded-md border-2 border-pergamino-oscuro bg-white/50 px-2 py-1 text-base text-tinta xs:grow-0">
+                        class="grow rounded-md border-2 border-pergamino-oscuro bg-white/50 px-2 py-1 text-base text-tinta max-escritorio:order-3 max-escritorio:basis-full max-escritorio:py-0.5 escritorio:grow-0">
                         <option value="1">Común</option>
                         <option value="2">Rara</option>
                         <option value="3">Épica</option>
                         <option value="4">Legendaria</option>
                     </select>
 
+                    <!-- El mismo botón en móvil y escritorio; en móvil order-2 lo deja en la fila del campo de texto -->
                     <button type="submit"
-                        class="flex h-[46px] cursor-pointer items-center gap-1.5 boton-marco px-3 font-titulos text-lg font-bold text-pergamino hover:brightness-115">
+                        class="flex h-[46px] cursor-pointer items-center gap-1.5 boton-marco px-3 font-titulos text-lg font-bold text-pergamino hover:brightness-115 max-escritorio:order-2">
                         <span aria-hidden="true" class="text-2xl leading-none text-oro-claro">+</span>
                         <span class="sr-only xs:not-sr-only">Añadir</span>
                     </button>
@@ -211,23 +244,26 @@
                         (el px-5 del main) y px-5 devuelve las pestañas a su sitio.
                         Pestaña activa (aria-pressed): z-3 la pone encima del riel y flecha-riel le añade la flecha.
                         Como depende de aria-pressed, la flecha salta sola a la pestaña que marca el JS.
+                        Móvil: basis-0 + grow = las tres miden lo mismo; letra Crimson Pro (más estrecha que Cinzel)
+                        y marco más fino ([--pestana-x] / [--pestana-y]) para que quepan sin salirse de la pantalla.
                     -->
                     <nav aria-label="Filtrar misiones" class="filtros flex gap-1 barra-pestanas escritorio:-mx-5 escritorio:px-5">
                         <button type="button" data-filtro="todas" aria-pressed="true"
-                            class="z-1 grow cursor-pointer rounded-t-lg marco-pestana bg-marino px-4 py-2 font-titulos text-sm text-pergamino hover:brightness-125 aria-pressed:z-3 aria-pressed:flecha-riel aria-pressed:bg-pergamino aria-pressed:font-bold aria-pressed:text-tinta xs:text-base">
+                            class="z-1 grow cursor-pointer rounded-t-lg marco-pestana bg-marino px-2 py-2 font-texto text-sm leading-tight font-semibold text-pergamino hover:brightness-125 aria-pressed:z-3 aria-pressed:flecha-riel aria-pressed:bg-pergamino aria-pressed:font-bold aria-pressed:text-tinta max-escritorio:basis-0 max-escritorio:[--pestana-x:12px] max-escritorio:[--pestana-y:10px] xs:text-base escritorio:px-4 escritorio:font-titulos escritorio:leading-normal escritorio:font-normal">
                             Todas <span data-contador="todas"></span></button>
                         <button type="button" data-filtro="pendientes" aria-pressed="false"
-                            class="z-1 grow cursor-pointer rounded-t-lg marco-pestana bg-marino px-4 py-2 font-titulos text-sm text-pergamino hover:brightness-125 aria-pressed:z-3 aria-pressed:flecha-riel aria-pressed:bg-pergamino aria-pressed:font-bold aria-pressed:text-tinta xs:text-base">
+                            class="z-1 grow cursor-pointer rounded-t-lg marco-pestana bg-marino px-2 py-2 font-texto text-sm leading-tight font-semibold text-pergamino hover:brightness-125 aria-pressed:z-3 aria-pressed:flecha-riel aria-pressed:bg-pergamino aria-pressed:font-bold aria-pressed:text-tinta max-escritorio:basis-0 max-escritorio:[--pestana-x:12px] max-escritorio:[--pestana-y:10px] xs:text-base escritorio:px-4 escritorio:font-titulos escritorio:leading-normal escritorio:font-normal">
                             Pendientes <span data-contador="pendientes"></span></button>
                         <button type="button" data-filtro="completadas" aria-pressed="false"
-                            class="z-1 grow cursor-pointer rounded-t-lg marco-pestana bg-marino px-4 py-2 font-titulos text-sm text-pergamino hover:brightness-125 aria-pressed:z-3 aria-pressed:flecha-riel aria-pressed:bg-pergamino aria-pressed:font-bold aria-pressed:text-tinta xs:text-base">
+                            class="z-1 grow cursor-pointer rounded-t-lg marco-pestana bg-marino px-2 py-2 font-texto text-sm leading-tight font-semibold text-pergamino hover:brightness-125 aria-pressed:z-3 aria-pressed:flecha-riel aria-pressed:bg-pergamino aria-pressed:font-bold aria-pressed:text-tinta max-escritorio:basis-0 max-escritorio:[--pestana-x:12px] max-escritorio:[--pestana-y:10px] xs:text-base escritorio:px-4 escritorio:font-titulos escritorio:leading-normal escritorio:font-normal">
                             Completadas <span data-contador="completadas"></span></button>
                     </nav>
 
-                    <!-- En escritorio la lista tiene altura máxima y hace scroll por dentro.
+                    <!-- En móvil y escritorio la lista tiene altura máxima y hace scroll por dentro
+                         (con la barra dorada), así el panel no crece hacia abajo sin fin.
                          mt-7 deja sitio al riel y a la flecha (23px) que cuelgan del <nav>. -->
                     <ul id="lista-misiones"
-                        class="mt-7 flex flex-col gap-2 scroll-dorado escritorio:max-h-[26rem] escritorio:overflow-y-auto escritorio:pr-2">
+                        class="mt-7 flex max-h-[26rem] flex-col gap-2 overflow-y-auto pr-2 scroll-dorado">
                     </ul>
 
                     <!-- Estado vacío: el cofre se dibuja con ::before para que el JS pueda cambiar el texto sin borrarlo -->
@@ -243,13 +279,16 @@
         Plantilla de una misión. Las clases mision, mision-check, mision-titulo, mision-prioridad
         y mision-eliminar son "ganchos" para el JavaScript: no dan estilo, pero no se pueden borrar.
         Tarjeta de pergamino con marco de plata; las épicas y legendarias llevan marco de oro.
+        Móvil: has-checked: = "si dentro hay algo marcado" → la misión completada lleva el marco de oro
+        más grueso y con resplandor (marco-oro-brillo).
     -->
     <template id="plantilla-mision">
         <li class="mision relative grid grid-cols-[1fr_auto_auto] items-center gap-x-3 gap-y-1 marco-plata bg-pergamino px-3 py-2 text-tinta
             [--color-rareza:var(--color-comun)]
             data-[prioridad=2]:[--color-rareza:var(--color-rara)]
             data-[prioridad=3]:[--color-rareza:var(--color-epica)] data-[prioridad=3]:marco-oro
-            data-[prioridad=4]:[--color-rareza:var(--color-legendaria)] data-[prioridad=4]:marco-oro">
+            data-[prioridad=4]:[--color-rareza:var(--color-legendaria)] data-[prioridad=4]:marco-oro
+            max-escritorio:gap-x-2 max-escritorio:shadow-panel max-escritorio:has-checked:marco-oro-brillo">
             <!--
                 "contents": el <label> no crea caja propia y sus hijos se colocan directamente en la cuadrícula
                 del <li>. Así el título va a la izquierda y la casilla a la derecha, pero los dos siguen dentro
