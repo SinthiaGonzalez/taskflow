@@ -17,7 +17,8 @@
     <link rel="stylesheet" href="src/css/output.css">
 </head>
 
-<body class="min-h-screen fondo-reino px-3 py-6 font-texto text-lg leading-normal text-pergamino escritorio:px-6 escritorio:py-10">
+<body
+    class="min-h-screen fondo-reino px-3 py-9 font-texto text-lg leading-normal text-pergamino escritorio:px-6 escritorio:py-3">
     <!--
         Contenedor de la app.
         Móvil (marco-movil): un único marco de piedra con todo en una columna (cabecera → estadísticas → misiones).
@@ -34,7 +35,8 @@
 
         <!-- Estadísticas: ventana izquierda en escritorio, franja compacta en móvil -->
         <!-- Móvil: franja hundida (más oscura, con sombra interior) para la XP y los contadores -->
-        <aside aria-labelledby="titulo-estadisticas" class="order-2 mt-4 flex flex-col gap-4 border-y-2 border-oro/40 px-2 py-4
+        <aside aria-labelledby="titulo-estadisticas"
+            class="order-2 mt-4 flex flex-col gap-4 border-y-2 border-oro/40 px-2 py-4
             max-escritorio:mt-1 max-escritorio:gap-3 max-escritorio:rounded-md max-escritorio:border-2 max-escritorio:border-oro/30 max-escritorio:bg-marino-oscuro/70 max-escritorio:px-3 max-escritorio:py-3 max-escritorio:shadow-[inset_0_2px_8px_rgb(0_0_0/0.6)]
             escritorio:order-none escritorio:col-start-1 escritorio:row-start-1 escritorio:mt-0 escritorio:gap-5 escritorio:panel-hundido escritorio:bg-linear-to-b escritorio:from-azul-real escritorio:to-marino escritorio:px-4 escritorio:pt-6 escritorio:pb-2">
 
@@ -62,7 +64,8 @@
                     barra-fondo: y barra-relleno: son variantes propias definidas en input.css.
                 -->
                 <div class="grow punta-espada bg-linear-to-b from-plata via-[#6b7380] to-[#2b3038] p-[3px]">
-                    <progress id="barra-progreso" value="0" max="100" class="block h-3.5 w-full appearance-none punta-espada bg-marino-oscuro
+                    <progress id="barra-progreso" value="0" max="100"
+                        class="block h-3.5 w-full appearance-none punta-espada bg-marino-oscuro
                         barra-fondo:bg-transparent
                         barra-relleno:bg-linear-to-r barra-relleno:from-[#1e88e5] barra-relleno:to-[#4fc3f7] barra-relleno:shadow-[inset_0_2px_0_rgb(255_255_255/0.5)]">0%</progress>
                 </div>
@@ -73,18 +76,21 @@
                 <div id="medallon-progreso"
                     class="flex items-center gap-3 max-[22rem]:gap-1.5 escritorio:relative escritorio:block escritorio:aspect-square escritorio:w-64 escritorio:max-w-full">
                     <!-- Móvil: orbe azul con marco dorado. Escritorio: medallón del león con el anillo de progreso -->
-                    <div aria-hidden="true" class="relative size-12 shrink-0 max-[22rem]:size-10 escritorio:absolute escritorio:inset-0 escritorio:size-full">
+                    <div aria-hidden="true"
+                        class="relative size-12 shrink-0 max-[22rem]:size-10 escritorio:absolute escritorio:inset-0 escritorio:size-full">
                         <span class="absolute inset-0 rounded-full orbe escritorio:hidden"></span>
                         <img src="assets/img/emblemas/medallon-leon-piedra.webp" alt="" width="512" height="512"
                             class="absolute inset-0 size-full max-escritorio:hidden">
                         <div class="absolute inset-[17%] rounded-full anillo-progreso max-escritorio:hidden"></div>
                     </div>
                     <!-- Texto del medallón: al lado en móvil; encima del león (que se ve detrás, oscurecido) en escritorio -->
-                    <p aria-hidden="true" class="leading-tight
+                    <p aria-hidden="true"
+                        class="leading-tight
                         escritorio:absolute escritorio:inset-[22%] escritorio:flex escritorio:flex-col escritorio:items-center escritorio:justify-center escritorio:rounded-full escritorio:bg-marino-oscuro/45 escritorio:text-center escritorio:[text-shadow:0_2px_4px_rgb(0_0_0/0.8)]">
                         <span id="porcentaje-progreso"
                             class="block font-titulos text-3xl font-bold text-pergamino max-[22rem]:text-2xl escritorio:text-5xl escritorio:text-oro-claro">0%</span>
-                        <span class="font-titulos text-sm font-semibold text-oro-claro max-[22rem]:text-xs escritorio:text-lg">Completado</span>
+                        <span
+                            class="font-titulos text-sm font-semibold text-oro-claro max-[22rem]:text-xs escritorio:text-lg">Completado</span>
                         <span class="hidden font-titulos text-sm text-pergamino escritorio:block">
                             <span id="total-medallon">0</span> Misiones Totales</span>
                     </p>
@@ -104,11 +110,15 @@
                         <dt class="contents">
                             <img src="assets/img/emblemas/espadas-escudo.webp" alt="" width="512" height="512"
                                 class="col-start-2 row-span-2 row-start-1 size-11 max-[22rem]:hidden">
-                            <span class="col-start-1 row-start-2 text-center font-titulos text-sm leading-tight font-semibold text-oro-claro max-[22rem]:text-xs">Misiones</span>
+                            <span
+                                class="col-start-1 row-start-2 text-center font-titulos text-sm leading-tight font-semibold text-oro-claro max-[22rem]:text-xs">Misiones</span>
                         </dt>
-                        <dd id="stat-total" class="col-start-1 row-start-1 text-center font-titulos text-3xl leading-none font-bold text-pergamino max-[22rem]:text-2xl">0</dd>
+                        <dd id="stat-total"
+                            class="col-start-1 row-start-1 text-center font-titulos text-3xl leading-none font-bold text-pergamino max-[22rem]:text-2xl">
+                            0</dd>
                     </div>
-                    <div class="hidden items-center gap-2 rounded-full border border-oro/40 bg-marino-oscuro/70 py-1 pr-3 pl-1 shadow-panel escritorio:flex">
+                    <div
+                        class="hidden items-center gap-2 rounded-full border border-oro/40 bg-marino-oscuro/70 py-1 pr-3 pl-1 shadow-panel escritorio:flex">
                         <dt class="contents">
                             <img src="assets/img/emblemas/escudo-leon-dorado.webp" alt="" width="512" height="512"
                                 class="order-1 size-11">
@@ -118,11 +128,14 @@
                         </dt>
                         <dd id="stat-pendientes" class="order-2 font-titulos text-2xl font-bold text-oro-claro">0</dd>
                     </div>
-                    <div class="hidden items-center gap-2 rounded-full border border-oro/40 bg-marino-oscuro/70 py-1 pr-3 pl-1 shadow-panel escritorio:flex">
+                    <div
+                        class="hidden items-center gap-2 rounded-full border border-oro/40 bg-marino-oscuro/70 py-1 pr-3 pl-1 shadow-panel escritorio:flex">
                         <dt class="contents">
-                            <img src="assets/img/iconos/cofre.webp" alt="" width="512" height="512" class="order-1 size-11">
+                            <img src="assets/img/iconos/cofre.webp" alt="" width="512" height="512"
+                                class="order-1 size-11">
                             <span class="order-3 grow font-titulos text-lg">Completadas</span>
-                            <img src="assets/img/iconos/trofeo.webp" alt="" width="512" height="512" class="order-4 size-8">
+                            <img src="assets/img/iconos/trofeo.webp" alt="" width="512" height="512"
+                                class="order-4 size-8">
                         </dt>
                         <dd id="stat-completadas" class="order-2 font-titulos text-2xl font-bold text-oro-claro">0</dd>
                     </div>
@@ -166,9 +179,10 @@
                 se miden sobre el ANCHO) sube el escudo hasta que la barra de la imagen queda sobre
                 el borde de arriba. relative z-20 la pone por encima del marco.
             -->
-            <header class="order-1 px-2 pt-2 text-center
-                max-escritorio:relative max-escritorio:z-20 max-escritorio:-mx-7 max-escritorio:-mt-[calc(1.75rem+20%)] max-escritorio:px-0 max-escritorio:pt-0
-                escritorio:-mx-4 escritorio:-mt-4 escritorio:border-b-2 escritorio:border-oro/50 escritorio:bg-linear-to-b escritorio:from-marino-oscuro escritorio:to-marino escritorio:px-6 escritorio:py-4">
+            <header
+                class="order-1 px-2 pt-2 text-center
+                max-escritorio:relative max-escritorio:z-20 max-escritorio:-mx-10 max-escritorio:-mt-[calc(2rem+20%)] max-escritorio:px-0 max-escritorio:pt-0  
+ max-escritorio:-mb-[10%]               escritorio:-mx-4 escritorio:-mt-4 escritorio:border-b-2 escritorio:border-oro/50 escritorio:bg-linear-to-b escritorio:from-marino-oscuro escritorio:to-marino escritorio:px-6 escritorio:py-4">
                 <!--
                     Móvil: marco de la cabecera con el escudo. Las medidas en % salen de la propia imagen:
                     el hueco transparente va del 48 % al 81 % de su alto, y el escudo baja hasta el 55 %.
@@ -179,7 +193,8 @@
                 <div class="relative mx-auto aspect-[1600/791] w-full escritorio:hidden">
                     <!-- Fondo oscuro dentro del hueco del marco (va detrás de la imagen) -->
                     <div aria-hidden="true"
-                        class="absolute inset-x-[6%] top-[48%] bottom-[19%] rounded-[2rem] bg-linear-to-b from-azul-real to-marino-oscuro"></div>
+                        class="absolute inset-x-[6%] top-[48%] bottom-[19%] rounded-[2rem] bg-linear-to-b from-azul-real to-marino-oscuro">
+                    </div>
                     <img src="assets/img/marcos/cabecera-escudo.webp" alt="" width="1600" height="791"
                         class="absolute inset-0 size-full">
                     <!--
@@ -194,7 +209,8 @@
                 </div>
 
                 <!-- Escritorio: franja con el título; las águilas de las esquinas son las del panel -->
-                <h1 class="hidden font-titulos text-4xl leading-tight font-bold text-oro [text-shadow:0_2px_4px_rgb(0_0_0/0.7)] escritorio:block">
+                <h1
+                    class="hidden font-titulos text-4xl leading-tight font-bold text-oro [text-shadow:0_2px_4px_rgb(0_0_0/0.7)] escritorio:block">
                     Diario de Misiones</h1>
                 <p class="hidden font-titulos text-xl text-pergamino escritorio:block">Gestión de Tareas</p>
             </header>
@@ -204,7 +220,8 @@
                 -mx-4 / -mb-4 estiran el fondo hasta los bordes del panel (su p-4) y px-5 / pb-6
                 devuelven ese espacio por dentro, así el contenido se queda en el mismo sitio.
             -->
-            <main class="order-3 px-1 pt-4 pb-2 escritorio:-mx-4 escritorio:-mb-4 escritorio:bg-linear-to-b escritorio:from-madera escritorio:to-madera-oscura escritorio:px-5 escritorio:pt-2 escritorio:pb-6">
+            <main
+                class="order-3 px-1 pt-4 pb-2 escritorio:-mx-4 escritorio:-mb-4 escritorio:bg-linear-to-b escritorio:from-madera escritorio:to-madera-oscura escritorio:px-5 escritorio:pt-2 escritorio:pb-6">
                 <!--
                     Formulario sobre un pergamino enrollado.
                     Móvil: fila 1 = campo + botón Añadir (order-2); fila 2 = la prioridad a lo ancho (order-3 + basis-full).
@@ -247,7 +264,8 @@
                         Móvil: basis-0 + grow = las tres miden lo mismo; letra Crimson Pro (más estrecha que Cinzel)
                         y marco más fino ([--pestana-x] / [--pestana-y]) para que quepan sin salirse de la pantalla.
                     -->
-                    <nav aria-label="Filtrar misiones" class="filtros flex gap-1 barra-pestanas escritorio:-mx-5 escritorio:px-5">
+                    <nav aria-label="Filtrar misiones"
+                        class="filtros flex gap-1 barra-pestanas escritorio:-mx-5 escritorio:px-5">
                         <button type="button" data-filtro="todas" aria-pressed="true"
                             class="z-1 grow cursor-pointer rounded-t-lg marco-pestana bg-marino px-2 py-2 font-texto text-sm leading-tight font-semibold text-pergamino hover:brightness-125 aria-pressed:z-3 aria-pressed:flecha-riel aria-pressed:bg-pergamino aria-pressed:font-bold aria-pressed:text-tinta max-escritorio:basis-0 max-escritorio:[--pestana-x:12px] max-escritorio:[--pestana-y:10px] xs:text-base escritorio:px-4 escritorio:font-titulos escritorio:leading-normal escritorio:font-normal">
                             Todas <span data-contador="todas"></span></button>
@@ -267,7 +285,8 @@
                     </ul>
 
                     <!-- Estado vacío: el cofre se dibuja con ::before para que el JS pueda cambiar el texto sin borrarlo -->
-                    <p id="estado-vacio" class="my-6 text-center text-pergamino/85 italic
+                    <p id="estado-vacio"
+                        class="my-6 text-center text-pergamino/85 italic
                         before:mx-auto before:mb-2 before:block before:size-24 before:bg-[url(../../assets/img/iconos/cofre.webp)] before:bg-contain before:bg-no-repeat before:content-['']">
                         Tu diario está vacío. ¡Añade tu primera misión!</p>
                 </section>
@@ -300,12 +319,14 @@
                 <span
                     class="mision-titulo col-start-1 row-start-1 wrap-anywhere font-semibold peer-checked:text-tinta/60 peer-checked:line-through"></span>
                 <!-- Casilla dibujada: caja azul que muestra un ✓ dorado (::after) cuando el checkbox está marcado -->
-                <span aria-hidden="true" class="col-start-2 row-span-2 row-start-1 grid size-9 place-items-center rounded-md border-2 border-oro bg-linear-to-b/srgb from-rara to-marino shadow-panel
+                <span aria-hidden="true"
+                    class="col-start-2 row-span-2 row-start-1 grid size-9 place-items-center rounded-md border-2 border-oro bg-linear-to-b/srgb from-rara to-marino shadow-panel
                     peer-checked:after:h-4 peer-checked:after:w-2 peer-checked:after:-translate-y-0.5 peer-checked:after:rotate-45
                     peer-checked:after:border-r-4 peer-checked:after:border-b-4 peer-checked:after:border-oro-claro
                     peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-oro-claro"></span>
             </label>
-            <span class="mision-prioridad col-start-1 row-start-2 justify-self-start rounded-full border-2 border-(color:--color-rareza) bg-white/40 px-2 font-titulos text-xs leading-normal font-bold tracking-wider text-tinta uppercase"></span>
+            <span
+                class="mision-prioridad col-start-1 row-start-2 justify-self-start rounded-full border-2 border-(color:--color-rareza) bg-white/40 px-2 font-titulos text-xs leading-normal font-bold tracking-wider text-tinta uppercase"></span>
             <button type="button" aria-label="Eliminar misión"
                 class="mision-eliminar col-start-3 row-span-2 row-start-1 grid size-10 cursor-pointer place-items-center bg-[url(../../assets/img/marcos/bloque-piedra.webp)] bg-contain bg-no-repeat text-marino-oscuro hover:text-peligro">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor"
