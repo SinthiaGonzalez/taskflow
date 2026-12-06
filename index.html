@@ -18,7 +18,12 @@
 </head>
 
 <body
-    class="min-h-screen fondo-reino px-3 py-9 max-escritorio:flex max-escritorio:h-dvh max-escritorio:min-h-[48rem] max-escritorio:flex-col font-texto text-lg leading-normal text-pergamino escritorio:px-6 escritorio:py-3">
+    class="min-h-screen fondo-reino px-3 py-9 max-escritorio:flex max-escritorio:h-dvh max-escritorio:min-h-[48rem] max-escritorio:flex-col font-texto text-lg leading-normal text-pergamino escritorio:flex escritorio:flex-col escritorio:justify-center escritorio:px-6 escritorio:py-3">
+<!--
+    body en escritorio: columna flex con justify-center, así el contenedor queda centrado en vertical
+    en pantallas altas. min-h-screen es una altura MÍNIMA: si la pantalla es más baja que el contenedor,
+    el body crece y se hace scroll normal, sin cortar nada. En horizontal lo centra mx-auto del contenedor.
+-->
     <!--
         Contenedor de la app.
         Móvil (marco-movil): un único marco de piedra con todo en una columna (cabecera → estadísticas → misiones).
@@ -159,7 +164,7 @@
             Panel principal. En móvil es "contents" (no crea caja: la cabecera y el main se colocan solos
             en la columna, con order). En escritorio es la ventana derecha (panel-hundido).
         -->
-        <div class="contents escritorio:col-start-2 escritorio:row-start-1 escritorio:block escritorio:panel-hundido
+        <div class="contents escritorio:col-start-2 escritorio:row-start-1 escritorio:flex escritorio:flex-col escritorio:panel-hundido
             escritorio:bg-linear-to-b escritorio:from-marino escritorio:to-marino-oscuro escritorio:p-4">
 
             <!-- Esquineros de este panel: águila arriba a la izquierda y a la derecha (solo escritorio), gema abajo a la derecha.
@@ -219,9 +224,11 @@
                 Escritorio: fondo de madera café en toda la zona del formulario y las misiones.
                 -mx-4 / -mb-4 estiran el fondo hasta los bordes del panel (su p-4) y px-5 / pb-6
                 devuelven ese espacio por dentro, así el contenido se queda en el mismo sitio.
+                flex-1: el panel es una columna flex y el main ocupa todo el alto que sobra,
+                así la madera llega al fondo del panel aunque haya pocas misiones.
             -->
             <main
-                class="order-3 px-1 pt-4 pb-2 max-escritorio:flex max-escritorio:min-h-0 max-escritorio:flex-1 max-escritorio:flex-col escritorio:-mx-4 escritorio:-mb-4 escritorio:bg-linear-to-b escritorio:from-madera escritorio:to-madera-oscura escritorio:px-5 escritorio:pt-2 escritorio:pb-6">
+                class="order-3 px-1 pt-4 pb-2 max-escritorio:flex max-escritorio:min-h-0 max-escritorio:flex-1 max-escritorio:flex-col escritorio:-mx-4 escritorio:-mb-4 escritorio:flex-1 escritorio:bg-linear-to-b escritorio:from-madera escritorio:to-madera-oscura escritorio:px-5 escritorio:pt-2 escritorio:pb-6">
                 <!--
                     Formulario sobre un pergamino enrollado.
                     Móvil: fila 1 = campo + botón Añadir (order-2); fila 2 = la prioridad a lo ancho (order-3 + basis-full).
