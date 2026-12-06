@@ -18,7 +18,7 @@
 </head>
 
 <body
-    class="min-h-screen fondo-reino px-3 py-9 font-texto text-lg leading-normal text-pergamino escritorio:px-6 escritorio:py-3">
+    class="min-h-screen fondo-reino px-3 py-9 max-escritorio:flex max-escritorio:h-dvh max-escritorio:min-h-[48rem] max-escritorio:flex-col font-texto text-lg leading-normal text-pergamino escritorio:px-6 escritorio:py-3">
     <!--
         Contenedor de la app.
         Móvil (marco-movil): un único marco de piedra con todo en una columna (cabecera → estadísticas → misiones).
@@ -30,7 +30,7 @@
         Esquineros: gema arriba y abajo a la izquierda y abajo a la derecha; águila arriba a la
         derecha y arriba a la izquierda del panel de misiones. Van dentro de cada panel.
     -->
-    <div class="relative mx-auto grid max-w-md grid-cols-1 bg-linear-to-b from-marino to-marino-oscuro shadow-marco max-escritorio:mt-12 max-escritorio:marco-movil
+    <div class="relative mx-auto grid max-w-md grid-cols-1 bg-linear-to-b max-escritorio:flex max-escritorio:min-h-0 max-escritorio:w-full max-escritorio:flex-1 max-escritorio:flex-col from-marino to-marino-oscuro shadow-marco max-escritorio:mt-12 max-escritorio:marco-movil
         escritorio:max-w-6xl escritorio:marco-ventanas">
 
         <!-- Estadísticas: ventana izquierda en escritorio, franja compacta en móvil -->
@@ -221,7 +221,7 @@
                 devuelven ese espacio por dentro, así el contenido se queda en el mismo sitio.
             -->
             <main
-                class="order-3 px-1 pt-4 pb-2 escritorio:-mx-4 escritorio:-mb-4 escritorio:bg-linear-to-b escritorio:from-madera escritorio:to-madera-oscura escritorio:px-5 escritorio:pt-2 escritorio:pb-6">
+                class="order-3 px-1 pt-4 pb-2 max-escritorio:flex max-escritorio:min-h-0 max-escritorio:flex-1 max-escritorio:flex-col escritorio:-mx-4 escritorio:-mb-4 escritorio:bg-linear-to-b escritorio:from-madera escritorio:to-madera-oscura escritorio:px-5 escritorio:pt-2 escritorio:pb-6">
                 <!--
                     Formulario sobre un pergamino enrollado.
                     Móvil: fila 1 = campo + botón Añadir (order-2); fila 2 = la prioridad a lo ancho (order-3 + basis-full).
@@ -250,7 +250,7 @@
                     </button>
                 </form>
 
-                <section aria-labelledby="titulo-lista" class="mt-4">
+                <section aria-labelledby="titulo-lista" class="mt-4 max-escritorio:flex max-escritorio:min-h-0 max-escritorio:flex-1 max-escritorio:flex-col">
                     <h2 id="titulo-lista" class="sr-only">Mis misiones</h2>
 
                     <!--
@@ -281,7 +281,7 @@
                          (con la barra dorada), así el panel no crece hacia abajo sin fin.
                          mt-7 deja sitio al riel y a la flecha (23px) que cuelgan del <nav>. -->
                     <ul id="lista-misiones"
-                        class="mt-7 flex max-h-[26rem] flex-col gap-2 overflow-y-auto pr-2 scroll-dorado">
+                        class="mt-7 flex max-h-[26rem] flex-col max-escritorio:max-h-none max-escritorio:flex-1 gap-2 overflow-y-auto pr-2 scroll-dorado">
                     </ul>
 
                     <!-- Estado vacío: el cofre se dibuja con ::before para que el JS pueda cambiar el texto sin borrarlo -->
