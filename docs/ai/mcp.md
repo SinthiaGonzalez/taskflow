@@ -20,12 +20,44 @@ Al programar la edición de misiones, la IA abrió la app, pulsó el lápiz y mi
 
 ## Configuración de un servidor MCP propio
 
-<!-- Rellenar: configurar un servidor MCP de sistema de archivos o de GitHub.
-     - Qué servidor y por qué
-     - Pasos de instalación y archivo de configuración
-     - Captura de que funciona -->
+Conecté a Cursor el [servidor oficial de sistema de archivos](https://github.com/modelcontextprotocol/servers). Lo elegí porque no necesita claves y permite limitar el acceso a una carpeta.
+
+**1.** La configuración está en `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "archivos-taskflow": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2.4.2",
+        "${workspaceFolder}"
+      ]
+    }
+  }
+}
+```
+
+- `npx` descarga y arranca el servidor, y `cmd /c` sirve para ejecutarlo en Windows.
+- `${workspaceFolder}` es la carpeta abierta en Cursor: el servidor no puede salir de ella.
+
+**2.** En Cursor, abrí **Customize → MCPs** y activé `archivos-taskflow`, que aparecía apagado.
+
+**3.** Quedó conectado, con 16 herramientas:
+
+![Servidor archivos-taskflow conectado en Cursor](../capturas/mcp-cursor.png)
 
 ## Consultas contextuales con MCP
 
-<!-- Rellenar: 2-3 preguntas que solo se pueden responder con el MCP conectado
-     (por ejemplo "¿qué Pull Requests he fusionado esta semana?") y su resultado -->
+Le pedí a Cursor que usara solo este servidor, sin terminal y sin modificar nada. Después se compararon las respuestas con los archivos reales, y las tres eran correctas.
+
+| Pregunta | Herramientas | Respuesta |
+|---|---|---|
+| ¿A qué carpetas tienes acceso? ¿Puedes ver Documentos? | `list_allowed_directories`, `list_directory` | Solo a `taskflow`. Al intentar ver Documentos: `Access denied` |
+| ¿Cuáles son las 3 imágenes que más pesan? | `search_files`, `list_directory_with_sizes` | `ciudad-castillo.webp` (172 KB), `piedra-cara.webp` (81 KB) y `marco-boton.webp` (71 KB) |
+| ¿Qué documentos de `docs/ai` estaban sin terminar? | `list_directory`, `read_multiple_files` | `mcp.md` y `reflexion.md` |
+
+**Lo que aprendí:** MCP le da herramientas a la IA, pero soy yo quien decide hasta dónde llega. El límite de carpeta funcionó.
