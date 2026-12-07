@@ -53,6 +53,28 @@ export function filtrarMisiones(misiones, filtro) {
 }
 
 /**
+ * Prepara un texto para compararlo: sin espacios a los lados, en minúsculas y sin tildes.
+ * normalize('NFD') separa cada letra de su tilde ("á" → "a" + "´") y replace quita las tildes.
+ * @param {string} texto
+ * @returns {string}
+ */
+function normalizar(texto) {
+  return texto.trim().toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+}
+
+/**
+ * Devuelve solo las misiones cuyo título contiene el texto buscado.
+ * Con el texto vacío las devuelve todas.
+ * @param {Array} misiones - Lista en la que se busca.
+ * @param {string} texto - Lo que ha escrito el usuario.
+ * @returns {Array}
+ */
+export function buscarMisiones(misiones, texto) {
+  const buscado = normalizar(texto);
+  return misiones.filter((mision) => normalizar(mision.titulo).includes(buscado));
+}
+
+/**
  * Calcula los números del panel de estadísticas.
  * @param {Array} misiones - Lista completa.
  * @returns {{total: number, pendientes: number, completadas: number, porcentaje: number}}

@@ -284,11 +284,17 @@
                             Completadas <span data-contador="completadas"></span></button>
                     </nav>
 
-                    <!-- En móvil y escritorio la lista tiene altura máxima y hace scroll por dentro
-                         (con la barra dorada), así el panel no crece hacia abajo sin fin.
+                    <!-- Búsqueda: type="search" añade la X para vaciar el campo.
                          mt-7 deja sitio al riel y a la flecha (23px) que cuelgan del <nav>. -->
+                    <label for="buscar-mision" class="sr-only">Buscar misiones</label>
+                    <input type="search" id="buscar-mision" placeholder="Buscar misión..." maxlength="100"
+                        autocomplete="off"
+                        class="mt-7 block w-full shrink-0 rounded-md border-2 border-pergamino-oscuro bg-pergamino px-3 py-1 font-titulos text-base text-tinta placeholder:text-tinta/70">
+
+                    <!-- En móvil y escritorio la lista tiene altura máxima y hace scroll por dentro
+                         (con la barra dorada), así el panel no crece hacia abajo sin fin. -->
                     <ul id="lista-misiones"
-                        class="mt-7 flex max-h-[26rem] flex-col max-escritorio:max-h-none max-escritorio:flex-1 gap-2 overflow-y-auto pr-2 scroll-dorado">
+                        class="mt-3 flex max-h-[23rem] flex-col max-escritorio:max-h-none max-escritorio:flex-1 gap-2 overflow-y-auto pr-2 scroll-dorado">
                     </ul>
 
                     <!-- Estado vacío: el cofre se dibuja con ::before para que el JS pueda cambiar el texto sin borrarlo -->
