@@ -2,17 +2,21 @@
 
 ## ¿Qué es MCP?
 
-**MCP (Model Context Protocol)** es un estándar que permite conectar un asistente de IA con herramientas externas: archivos, navegador, GitHub, Figma… Sin MCP, la IA solo ve lo que le pego en el chat; con MCP puede leer y actuar sobre esas herramientas directamente.
+**MCP (Model Context Protocol)** es un estándar para conectar un asistente de IA con herramientas externas. Sin MCP, la IA solo puede hablarme de Figma; con MCP puede abrir mi archivo de Figma y dibujar en él.
 
 ## Servidores que he usado en TaskFlow
 
 | Servidor | Para qué lo usé |
 |---|---|
-| **Navegador integrado** | Abrir la app en local, hacer capturas, probar pestañas y filtros, ver errores de la consola |
-| **Claude in Chrome** | Comprobar el despliegue en Vercel en mi navegador real |
+| **Figma** | Crear el wireframe de TaskFlow dentro de mi archivo de Figma |
+| **Navegador integrado de Claude** | Abrir la app en local, probarla, hacer capturas en tamaño móvil y escritorio y leer los errores de la consola |
+| **Claude in Chrome** | Trabajar con páginas en mi propio Chrome |
 
-### Ejemplo: comprobar el despliegue
-Después de desplegar, la IA abrió `https://taskflow-bice-nine.vercel.app/`, comprobó que `output.css` y las imágenes cargaban (antes la página salía sin estilos) y probó la app con misiones de ejemplo.
+### Ejemplo 1: el wireframe en Figma
+Le pasé el enlace de mi archivo y le pedí: "Crea una página para TaskFlow y trabajamos ahí." La IA dibujó el wireframe en tres tamaños: escritorio (1440), tablet (768) y móvil (390).
+
+### Ejemplo 2: un fallo que se vio en el navegador
+Al programar la edición de misiones, la IA abrió la app, pulsó el lápiz y midió el panel: **se ensanchaba 64 píxeles al editar**. Se corrigió antes de subirlo a GitHub. Leyendo solo el código era difícil de ver.
 
 ## Configuración de un servidor MCP propio
 
