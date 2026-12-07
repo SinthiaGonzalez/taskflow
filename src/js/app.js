@@ -4,6 +4,7 @@ import {
   alternarCompletada,
   eliminarMision,
   filtrarMisiones,
+  filtrarPorRareza,
   buscarMisiones,
   calcularEstadisticas,
 } from './tasks.js';
@@ -14,27 +15,29 @@ const MENSAJES_VACIO = {
   todas: 'Tu diario está vacío. ¡Añade tu primera misión!',
   pendientes: '¡Ninguna misión pendiente! Buen trabajo.',
   completadas: 'Aún no has completado ninguna misión.',
-  busqueda: 'Ninguna misión coincide con tu búsqueda.',
+  busqueda: 'Ninguna misión coincide con lo que buscas.',
 };
 
 let misiones = cargarMisiones();
 let filtro = 'todas';
+let rareza = 'todas';
 let busqueda = '';
 
 const formulario = document.getElementById('form-mision');
 const campoTitulo = document.getElementById('titulo-mision');
 const campoPrioridad = document.getElementById('prioridad-mision');
+const campoRareza = document.getElementById('filtro-rareza');
 const campoBusqueda = document.getElementById('buscar-mision');
 const lista = document.getElementById('lista-misiones');
 const filtros = document.querySelector('.filtros');
 
 /**
- * Pinta toda la interfaz a partir del estado actual (misiones + filtro + búsqueda).
+ * Pinta toda la interfaz a partir del estado actual (misiones + filtro + rareza + búsqueda).
  */
 function renderizar() {
-  // Primero la pestaña y después la búsqueda: solo se busca entre las misiones de esa pestaña.
+  // Primero la pestaña, después la rareza y por último la búsqueda: cada paso reduce la lista del anterior.
   const filtradas = filtrarMisiones(misiones, filtro);
-  const visibles = buscarMisiones(filtradas, busqueda);
+  const visibles = buscarMisiones(filtrarPorRareza(filtradas, rareza), busqueda);
 
   let mensaje = MENSAJES_VACIO[filtro];
   if (misiones.length === 0) mensaje = MENSAJES_VACIO.todas;
@@ -70,7 +73,9 @@ formulario.addEventListener('submit', (evento) => {
   // Una misión nueva está pendiente: si estamos viendo las completadas, no se vería.
   if (filtro === 'completadas') filtro = 'todas';
 
-  // Lo mismo con la búsqueda: la vaciamos para que la misión nueva se vea seguro.
+  // Lo mismo con la rareza y la búsqueda: las quitamos para que la misión nueva se vea seguro.
+  rareza = 'todas';
+  campoRareza.value = 'todas';
   busqueda = '';
   campoBusqueda.value = '';
 
@@ -112,6 +117,12 @@ filtros.addEventListener('click', (evento) => {
   if (!boton) return;
 
   filtro = boton.dataset.filtro;
+  renderizar();
+});
+
+// Filtrar por rareza
+campoRareza.addEventListener('change', () => {
+  rareza = campoRareza.value;
   renderizar();
 });
 

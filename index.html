@@ -284,12 +284,24 @@
                             Completadas <span data-contador="completadas"></span></button>
                     </nav>
 
-                    <!-- Búsqueda: type="search" añade la X para vaciar el campo.
+                    <!-- Búsqueda y filtro por rareza, en la misma fila. type="search" añade la X para vaciar el campo.
                          mt-7 deja sitio al riel y a la flecha (23px) que cuelgan del <nav>. -->
-                    <label for="buscar-mision" class="sr-only">Buscar misiones</label>
-                    <input type="search" id="buscar-mision" placeholder="Buscar misión..." maxlength="100"
-                        autocomplete="off"
-                        class="mt-7 block w-full shrink-0 rounded-md border-2 border-pergamino-oscuro bg-pergamino px-3 py-1 font-titulos text-base text-tinta placeholder:text-tinta/70">
+                    <div class="mt-7 flex shrink-0 gap-2">
+                        <label for="buscar-mision" class="sr-only">Buscar misiones</label>
+                        <input type="search" id="buscar-mision" placeholder="Buscar..." maxlength="100"
+                            autocomplete="off"
+                            class="min-w-0 grow basis-0 rounded-md border-2 border-pergamino-oscuro bg-pergamino px-3 py-1 font-titulos text-base text-tinta placeholder:text-tinta/70">
+
+                        <label for="filtro-rareza" class="sr-only">Filtrar por rareza</label>
+                        <select id="filtro-rareza" autocomplete="off"
+                            class="cursor-pointer rounded-md border-2 border-pergamino-oscuro bg-pergamino px-2 py-1 text-base text-tinta">
+                            <option value="todas">Rareza: todas</option>
+                            <option value="1">Común</option>
+                            <option value="2">Rara</option>
+                            <option value="3">Épica</option>
+                            <option value="4">Legendaria</option>
+                        </select>
+                    </div>
 
                     <!-- En móvil y escritorio la lista tiene altura máxima y hace scroll por dentro
                          (con la barra dorada), así el panel no crece hacia abajo sin fin. -->
