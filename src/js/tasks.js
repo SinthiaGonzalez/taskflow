@@ -2,6 +2,34 @@
 // Funciones puras: reciben datos y devuelven datos nuevos, sin tocar el DOM
 // ni modificar el array original.
 
+const TITULO_MINIMO = 3;
+const TITULO_MAXIMO = 100;
+const PRIORIDADES = [1, 2, 3, 4];
+
+/**
+ * Comprueba si los datos de una misión son correctos antes de crearla.
+ * @param {Array} misiones - Lista actual, para detectar misiones repetidas.
+ * @param {string} titulo - Texto de la misión.
+ * @param {number|string} prioridad - 1 Común, 2 Rara, 3 Épica, 4 Legendaria.
+ * @returns {string} Mensaje de error, o un texto vacío si todo está bien.
+ */
+export function validarMision(misiones, titulo, prioridad) {
+  const limpio = titulo.trim();
+
+  if (!limpio) return 'Escribe un título para la misión.';
+  if (limpio.length < TITULO_MINIMO) return `El título necesita al menos ${TITULO_MINIMO} caracteres.`;
+  if (limpio.length > TITULO_MAXIMO) return `El título no puede pasar de ${TITULO_MAXIMO} caracteres.`;
+  if (!PRIORIDADES.includes(Number(prioridad))) return 'Elige una rareza de la lista.';
+
+  // Solo cuentan las pendientes: una misión ya completada se puede volver a crear.
+  const repetida = misiones.some(
+    (mision) => !mision.completada && mision.titulo.toLowerCase() === limpio.toLowerCase()
+  );
+  if (repetida) return 'Ya tienes una misión pendiente con ese título.';
+
+  return '';
+}
+
 /**
  * Crea una misión nueva.
  * @param {string} titulo - Texto de la misión.
