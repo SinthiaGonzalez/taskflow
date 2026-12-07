@@ -2,7 +2,7 @@
 
 > Organiza tus tareas como si fueran misiones de un reino.
 
-TaskFlow es una aplicación web para gestionar tareas con temática RPG. Cada tarea es una **misión** con su rareza (Común, Rara, Épica o Legendaria): puedes crearlas, completarlas, eliminarlas y filtrarlas, seguir tu progreso en tiempo real y conservarlas entre sesiones, todo desde el navegador, sin registros ni servidores.
+TaskFlow es una aplicación web para gestionar tareas con temática RPG. Cada tarea es una **misión** con su rareza (Común, Rara, Épica o Legendaria): puedes crearlas, editarlas, completarlas, eliminarlas, buscarlas y filtrarlas, seguir tu progreso en tiempo real y conservarlas entre sesiones, todo desde el navegador, sin registros ni servidores.
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -20,9 +20,11 @@ TaskFlow es una aplicación web para gestionar tareas con temática RPG. Cada ta
 
 ## ✨ Funcionalidades
 
-- **Gestión de misiones:** crea, marca como completadas y elimina misiones.
+- **Gestión de misiones:** crea, edita, marca como completadas y elimina misiones.
 - **Rareza (prioridad):** cada misión es Común, Rara, Épica o Legendaria; las épicas y legendarias llevan marco dorado.
-- **Filtros:** todas, solo las pendientes o solo las completadas, con el número de misiones en cada pestaña.
+- **Búsqueda:** encuentra misiones por su título mientras escribes, sin distinguir mayúsculas ni tildes.
+- **Filtros:** por estado (todas, pendientes o completadas, con el número de misiones en cada pestaña) y por rareza. Se pueden combinar con la búsqueda.
+- **Validaciones:** avisa si el título está vacío, es demasiado corto o largo, o repite el de una misión pendiente.
 - **Estadísticas en tiempo real:** total, pendientes, completadas y un medallón con el porcentaje de progreso.
 - **Persistencia local:** las misiones se guardan en el navegador y siguen ahí al volver.
 - **Diseño responsive:** una columna en móvil y dos paneles en escritorio.
@@ -68,7 +70,10 @@ taskflow/
 ├── index.html            ← página única de la aplicación
 ├── vercel.json           ← configuración del despliegue
 ├── package.json          ← scripts de Tailwind (dev y build)
-├── docs/capturas/        ← capturas para este README
+├── .cursor/mcp.json      ← servidor MCP para Cursor
+├── docs/
+│   ├── ai/               ← documentación del uso de IA
+│   └── capturas/         ← capturas para la documentación
 ├── assets/img/
 │   ├── emblemas/         ← medallón y escudos
 │   ├── fondos/           ← fondo de la ciudad
@@ -80,10 +85,16 @@ taskflow/
     │   └── output.css    ← CSS generado por Tailwind (no se sube)
     └── js/
         ├── app.js        ← punto de entrada: conecta eventos, datos e interfaz
-        ├── tasks.js      ← lógica de las misiones (crear, completar, eliminar, filtrar, estadísticas)
+        ├── tasks.js      ← lógica de las misiones (crear, editar, validar, buscar, filtrar…)
         ├── storage.js    ← guardar y leer en LocalStorage
         └── ui.js         ← pintar las misiones y las estadísticas en el DOM
 ```
+
+## 🤖 IA aplicada al desarrollo
+
+En la Fase 2 del bootcamp trabajé con herramientas de IA y documenté el proceso: prompts, comparativa entre ChatGPT y Claude, pruebas con Cursor, servidores MCP y una reflexión final.
+
+📚 **Documentación:** [docs/ai](docs/ai/README.md)
 
 ## 🧠 Decisiones técnicas y aprendizajes
 
