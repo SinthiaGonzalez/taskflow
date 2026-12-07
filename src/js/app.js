@@ -1,5 +1,6 @@
 // Punto de entrada: guarda el estado, escucha los eventos y conecta la lógica con la interfaz.
 import {
+  validarMision,
   crearMision,
   alternarCompletada,
   eliminarMision,
@@ -24,6 +25,7 @@ let rareza = 'todas';
 let busqueda = '';
 
 const formulario = document.getElementById('form-mision');
+const botonAnadir = formulario.querySelector('[type="submit"]');
 const campoTitulo = document.getElementById('titulo-mision');
 const campoPrioridad = document.getElementById('prioridad-mision');
 const campoRareza = document.getElementById('filtro-rareza');
@@ -59,14 +61,31 @@ function actualizar(nuevasMisiones) {
   renderizar();
 }
 
+/**
+ * Valida el formulario. setCustomValidity le da el mensaje al navegador, que bloquea el envío
+ * y lo enseña en un globo junto al campo. Con un texto vacío, el campo vuelve a ser válido.
+ * @returns {boolean} true si todo está bien.
+ */
+function validarFormulario() {
+  const error = validarMision(misiones, campoTitulo.value, campoPrioridad.value);
+  campoTitulo.setCustomValidity(error);
+  return error === '';
+}
+
+// Se valida en el click porque ocurre antes de que el navegador decida si envía el formulario
+// (pulsar Enter en el campo también cuenta como un click en el botón).
+botonAnadir.addEventListener('click', validarFormulario);
+
+// Al corregir el título, el error desaparece
+campoTitulo.addEventListener('input', () => campoTitulo.setCustomValidity(''));
+
 // Crear una misión
 formulario.addEventListener('submit', (evento) => {
   evento.preventDefault();
 
-  const titulo = campoTitulo.value.trim();
-  if (!titulo) {
-    campoTitulo.value = '';
-    campoTitulo.focus();
+  // Segunda comprobación, por si el formulario se envía sin pasar por el botón
+  if (!validarFormulario()) {
+    campoTitulo.reportValidity();
     return;
   }
 
@@ -79,7 +98,7 @@ formulario.addEventListener('submit', (evento) => {
   busqueda = '';
   campoBusqueda.value = '';
 
-  actualizar([...misiones, crearMision(titulo, campoPrioridad.value)]);
+  actualizar([...misiones, crearMision(campoTitulo.value, campoPrioridad.value)]);
   formulario.reset();
   campoTitulo.focus();
 });
