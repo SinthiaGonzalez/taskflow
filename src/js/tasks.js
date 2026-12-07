@@ -7,13 +7,14 @@ const TITULO_MAXIMO = 100;
 const PRIORIDADES = [1, 2, 3, 4];
 
 /**
- * Comprueba si los datos de una misión son correctos antes de crearla.
+ * Comprueba si los datos de una misión son correctos antes de crearla o editarla.
  * @param {Array} misiones - Lista actual, para detectar misiones repetidas.
  * @param {string} titulo - Texto de la misión.
  * @param {number|string} prioridad - 1 Común, 2 Rara, 3 Épica, 4 Legendaria.
+ * @param {string|null} idEditada - Id de la misión que se edita, o null si es nueva.
  * @returns {string} Mensaje de error, o un texto vacío si todo está bien.
  */
-export function validarMision(misiones, titulo, prioridad) {
+export function validarMision(misiones, titulo, prioridad, idEditada = null) {
   const limpio = titulo.trim();
 
   if (!limpio) return 'Escribe un título para la misión.';
@@ -22,9 +23,16 @@ export function validarMision(misiones, titulo, prioridad) {
   if (!PRIORIDADES.includes(Number(prioridad))) return 'Elige una rareza de la lista.';
 
   // Solo cuentan las pendientes: una misión ya completada se puede volver a crear.
-  const repetida = misiones.some(
-    (mision) => !mision.completada && mision.titulo.toLowerCase() === limpio.toLowerCase()
-  );
+  // Al editar, la misión no se compara consigo misma.
+  const editada = misiones.find((mision) => mision.id === idEditada);
+  const repetida =
+    !editada?.completada &&
+    misiones.some(
+      (mision) =>
+        mision.id !== idEditada &&
+        !mision.completada &&
+        mision.titulo.toLowerCase() === limpio.toLowerCase()
+    );
   if (repetida) return 'Ya tienes una misión pendiente con ese título.';
 
   return '';
@@ -55,6 +63,22 @@ export function crearMision(titulo, prioridad) {
 export function alternarCompletada(misiones, id) {
   return misiones.map((mision) =>
     mision.id === id ? { ...mision, completada: !mision.completada } : mision
+  );
+}
+
+/**
+ * Cambia el título y la rareza de una misión. El resto de sus datos se conserva.
+ * @param {Array} misiones - Lista actual.
+ * @param {string} id - Id de la misión que se edita.
+ * @param {string} titulo - Título nuevo.
+ * @param {number|string} prioridad - Rareza nueva.
+ * @returns {Array} Lista nueva con esa misión cambiada.
+ */
+export function editarMision(misiones, id, titulo, prioridad) {
+  return misiones.map((mision) =>
+    mision.id === id
+      ? { ...mision, titulo: titulo.trim(), prioridad: Number(prioridad) }
+      : mision
   );
 }
 

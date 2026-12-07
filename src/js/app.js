@@ -2,6 +2,7 @@
 import {
   validarMision,
   crearMision,
+  editarMision,
   alternarCompletada,
   eliminarMision,
   filtrarMisiones,
@@ -9,7 +10,12 @@ import {
   buscarMisiones,
   calcularEstadisticas,
 } from './tasks.js';
-import { renderizarMisiones, renderizarEstadisticas, marcarFiltroActivo } from './ui.js';
+import {
+  renderizarMisiones,
+  renderizarEstadisticas,
+  marcarFiltroActivo,
+  prepararFormulario,
+} from './ui.js';
 import { cargarMisiones, guardarMisiones } from './storage.js';
 
 const MENSAJES_VACIO = {
@@ -23,9 +29,11 @@ let misiones = cargarMisiones();
 let filtro = 'todas';
 let rareza = 'todas';
 let busqueda = '';
+let idEditada = null; // id de la misión que se está editando; null = se está añadiendo una nueva
 
 const formulario = document.getElementById('form-mision');
 const botonAnadir = formulario.querySelector('[type="submit"]');
+const botonCancelar = document.getElementById('cancelar-edicion');
 const campoTitulo = document.getElementById('titulo-mision');
 const campoPrioridad = document.getElementById('prioridad-mision');
 const campoRareza = document.getElementById('filtro-rareza');
@@ -67,9 +75,30 @@ function actualizar(nuevasMisiones) {
  * @returns {boolean} true si todo está bien.
  */
 function validarFormulario() {
-  const error = validarMision(misiones, campoTitulo.value, campoPrioridad.value);
+  const error = validarMision(misiones, campoTitulo.value, campoPrioridad.value, idEditada);
   campoTitulo.setCustomValidity(error);
   return error === '';
+}
+
+/**
+ * Empieza a editar una misión: sube sus datos al formulario.
+ * @param {string} id
+ */
+function empezarEdicion(id) {
+  idEditada = id;
+  prepararFormulario(misiones.find((mision) => mision.id === id));
+  campoTitulo.focus();
+}
+
+/**
+ * Sale del modo edición y devuelve el foco al lápiz de esa misión (o al formulario, si ya no se ve).
+ */
+function terminarEdicion() {
+  const lapiz = lista.querySelector(`[data-id="${idEditada}"] .mision-editar`);
+
+  idEditada = null;
+  prepararFormulario(null);
+  (lapiz ?? campoTitulo).focus();
 }
 
 // Se valida en el click porque ocurre antes de que el navegador decida si envía el formulario
@@ -79,13 +108,19 @@ botonAnadir.addEventListener('click', validarFormulario);
 // Al corregir el título, el error desaparece
 campoTitulo.addEventListener('input', () => campoTitulo.setCustomValidity(''));
 
-// Crear una misión
+// Crear una misión o guardar la que se está editando
 formulario.addEventListener('submit', (evento) => {
   evento.preventDefault();
 
   // Segunda comprobación, por si el formulario se envía sin pasar por el botón
   if (!validarFormulario()) {
     campoTitulo.reportValidity();
+    return;
+  }
+
+  if (idEditada) {
+    actualizar(editarMision(misiones, idEditada, campoTitulo.value, campoPrioridad.value));
+    terminarEdicion();
     return;
   }
 
@@ -99,8 +134,20 @@ formulario.addEventListener('submit', (evento) => {
   campoBusqueda.value = '';
 
   actualizar([...misiones, crearMision(campoTitulo.value, campoPrioridad.value)]);
-  formulario.reset();
+  prepararFormulario(null);
   campoTitulo.focus();
+});
+
+// Editar una misión
+lista.addEventListener('click', (evento) => {
+  const boton = evento.target.closest('.mision-editar');
+  if (boton) empezarEdicion(boton.closest('.mision').dataset.id);
+});
+
+// Cancelar la edición, con la ✕ o con Escape
+botonCancelar.addEventListener('click', terminarEdicion);
+formulario.addEventListener('keydown', (evento) => {
+  if (evento.key === 'Escape' && idEditada) terminarEdicion();
 });
 
 // Completar una misión (delegación de eventos: un solo escuchador para toda la lista)
@@ -127,6 +174,7 @@ lista.addEventListener('click', (evento) => {
 
   const id = boton.closest('.mision').dataset.id;
   actualizar(eliminarMision(misiones, id));
+  if (id === idEditada) terminarEdicion(); // no se puede guardar una misión que ya no existe
   campoTitulo.focus();
 });
 

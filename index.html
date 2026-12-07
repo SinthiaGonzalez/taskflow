@@ -36,7 +36,7 @@
         derecha y arriba a la izquierda del panel de misiones. Van dentro de cada panel.
     -->
     <div class="relative mx-auto grid max-w-md grid-cols-1 bg-linear-to-b max-escritorio:flex max-escritorio:min-h-0 max-escritorio:w-full max-escritorio:flex-1 max-escritorio:flex-col from-marino to-marino-oscuro shadow-marco max-escritorio:mt-12 max-escritorio:marco-movil
-        escritorio:max-w-6xl escritorio:marco-ventanas">
+        escritorio:w-full escritorio:max-w-[66.125rem] escritorio:marco-ventanas">
 
         <!-- Estadísticas: ventana izquierda en escritorio, franja compacta en móvil -->
         <!-- Móvil: franja hundida (más oscura, con sombra interior) para la XP y los contadores -->
@@ -231,18 +231,18 @@
                 class="order-3 px-1 pt-4 pb-2 max-escritorio:flex max-escritorio:min-h-0 max-escritorio:flex-1 max-escritorio:flex-col escritorio:-mx-4 escritorio:-mb-4 escritorio:flex-1 escritorio:bg-linear-to-b escritorio:from-madera escritorio:to-madera-oscura escritorio:px-5 escritorio:pt-2 escritorio:pb-6">
                 <!--
                     Formulario sobre un pergamino enrollado.
-                    Móvil: fila 1 = campo + botón Añadir (order-2); fila 2 = la prioridad a lo ancho (order-3 + basis-full).
+                    Móvil: fila 1 = campo + botón Añadir (order-2); fila 2 = la prioridad a lo ancho (order-3) y, al editar, la ✕ (2.5rem).
                     order solo cambia dónde se VE: en el HTML (y con el tabulador) el orden sigue siendo campo → prioridad → botón.
                 -->
                 <form id="form-mision" class="flex flex-wrap items-center gap-2 pergamino text-tinta escritorio:py-6 ">
-                    <label for="titulo-mision" class="sr-only">Nueva misión</label>
+                    <label for="titulo-mision" id="etiqueta-titulo" class="sr-only">Nueva misión</label>
                     <input type="text" id="titulo-mision" name="titulo" placeholder="Nueva misión..." maxlength="100"
                         autocomplete="off" required
                         class="min-w-0 grow basis-0 bg-transparent px-1 py-1 font-titulos text-lg text-tinta placeholder:text-tinta/70 max-[22rem]:text-base">
 
                     <label for="prioridad-mision" class="sr-only">Prioridad</label>
                     <select id="prioridad-mision" name="prioridad"
-                        class="grow rounded-md border-2 border-pergamino-oscuro bg-white/50 px-2 py-1 text-base text-tinta max-escritorio:order-3 max-escritorio:basis-full max-escritorio:py-0.5 escritorio:grow-0">
+                        class="grow rounded-md border-2 border-pergamino-oscuro bg-white/50 px-2 py-1 text-base text-tinta max-escritorio:order-3 max-escritorio:basis-[calc(100%-2.5rem)] max-escritorio:py-0.5 escritorio:grow-0">
                         <option value="1">Común</option>
                         <option value="2">Rara</option>
                         <option value="3">Épica</option>
@@ -252,9 +252,13 @@
                     <!-- El mismo botón en móvil y escritorio; en móvil order-2 lo deja en la fila del campo de texto -->
                     <button type="submit"
                         class="flex h-[46px] cursor-pointer items-center gap-1.5 boton-marco px-3 font-titulos text-lg font-bold text-pergamino hover:brightness-115 max-escritorio:order-2">
-                        <span aria-hidden="true" class="text-2xl leading-none text-oro-claro">+</span>
-                        <span class="sr-only xs:not-sr-only">Añadir</span>
+                        <span id="icono-guardar" aria-hidden="true" class="text-2xl leading-none text-oro-claro">+</span>
+                        <span id="texto-guardar" class="sr-only xs:not-sr-only">Añadir</span>
                     </button>
+
+                    <!-- Solo se ve mientras se edita una misión (el JS quita y pone hidden) -->
+                    <button type="button" id="cancelar-edicion" aria-label="Cancelar edición" hidden
+                        class="grid size-8 cursor-pointer place-items-center rounded-md text-2xl leading-none text-tinta hover:text-peligro max-escritorio:order-3">✕</button>
                 </form>
 
                 <section aria-labelledby="titulo-lista" class="mt-4 max-escritorio:flex max-escritorio:min-h-0 max-escritorio:flex-1 max-escritorio:flex-col">
@@ -350,8 +354,18 @@
                     peer-checked:after:border-r-4 peer-checked:after:border-b-4 peer-checked:after:border-oro-claro
                     peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-oro-claro"></span>
             </label>
-            <span
-                class="mision-prioridad col-start-1 row-start-2 justify-self-start rounded-full border-2 border-(color:--color-rareza) bg-white/40 px-2 font-titulos text-xs leading-normal font-bold tracking-wider text-tinta uppercase"></span>
+            <!-- Rareza y lápiz de editar, en la misma fila para no quitarle ancho al título -->
+            <div class="col-start-1 row-start-2 flex min-w-0 items-center justify-self-start">
+                <span
+                    class="mision-prioridad rounded-full border-2 border-(color:--color-rareza) bg-white/40 px-2 font-titulos text-xs leading-normal font-bold tracking-wider text-tinta uppercase"></span>
+                <button type="button" aria-label="Editar misión"
+                    class="mision-editar grid size-6 cursor-pointer place-items-center text-tinta hover:text-rara">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4" />
+                    </svg>
+                </button>
+            </div>
             <button type="button" aria-label="Eliminar misión"
                 class="mision-eliminar col-start-3 row-span-2 row-start-1 grid size-10 cursor-pointer place-items-center bg-[url(../../assets/img/marcos/bloque-piedra.webp)] bg-contain bg-no-repeat text-marino-oscuro hover:text-peligro">
                 <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor"
