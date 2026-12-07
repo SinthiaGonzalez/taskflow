@@ -19,6 +19,13 @@ const textoProgreso = document.getElementById('texto-progreso');
 const medallonProgreso = document.getElementById('medallon-progreso');
 const porcentajeProgreso = document.getElementById('porcentaje-progreso');
 const totalMedallon = document.getElementById('total-medallon');
+const formulario = document.getElementById('form-mision');
+const campoTitulo = document.getElementById('titulo-mision');
+const campoPrioridad = document.getElementById('prioridad-mision');
+const etiquetaTitulo = document.getElementById('etiqueta-titulo');
+const iconoGuardar = document.getElementById('icono-guardar');
+const textoGuardar = document.getElementById('texto-guardar');
+const botonCancelar = document.getElementById('cancelar-edicion');
 const contadores = document.querySelectorAll('[data-contador]');
 
 /**
@@ -67,6 +74,25 @@ export function marcarFiltroActivo(filtro) {
 }
 
 /**
+ * Pone el formulario en modo "editar" con los datos de una misión, o en modo "añadir" y vacío.
+ * @param {object|null} mision - La misión que se edita, o null para volver a añadir.
+ */
+export function prepararFormulario(mision) {
+  formulario.reset();
+  campoTitulo.setCustomValidity('');
+
+  if (mision) {
+    campoTitulo.value = mision.titulo;
+    campoPrioridad.value = mision.prioridad;
+  }
+
+  etiquetaTitulo.textContent = mision ? 'Editar misión' : 'Nueva misión';
+  iconoGuardar.textContent = mision ? '✓' : '+';
+  textoGuardar.textContent = mision ? 'Guardar' : 'Añadir';
+  botonCancelar.hidden = !mision;
+}
+
+/**
  * Crea el <li> de una misión copiando la plantilla y rellenándola.
  * @param {object} mision - Una misión.
  * @returns {HTMLLIElement}
@@ -80,6 +106,9 @@ function crearElementoMision(mision) {
   copia.querySelector('.mision-check').checked = mision.completada;
   copia.querySelector('.mision-titulo').textContent = mision.titulo;
   copia.querySelector('.mision-prioridad').textContent = RAREZAS[mision.prioridad];
+  copia
+    .querySelector('.mision-editar')
+    .setAttribute('aria-label', `Editar misión: ${mision.titulo}`);
   copia
     .querySelector('.mision-eliminar')
     .setAttribute('aria-label', `Eliminar misión: ${mision.titulo}`);
