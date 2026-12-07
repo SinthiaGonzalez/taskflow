@@ -53,6 +53,18 @@ export function filtrarMisiones(misiones, filtro) {
 }
 
 /**
+ * Devuelve solo las misiones de una rareza.
+ * El desplegable da un texto ("3") y la misión guarda un número (3): Number() los iguala.
+ * @param {Array} misiones - Lista en la que se filtra.
+ * @param {'todas'|'1'|'2'|'3'|'4'} rareza - Valor elegido en el desplegable.
+ * @returns {Array}
+ */
+export function filtrarPorRareza(misiones, rareza) {
+  if (rareza === 'todas') return misiones;
+  return misiones.filter((mision) => mision.prioridad === Number(rareza));
+}
+
+/**
  * Prepara un texto para compararlo: sin espacios a los lados, en minúsculas y sin tildes.
  * normalize('NFD') separa cada letra de su tilde ("á" → "a" + "´") y replace quita las tildes.
  * @param {string} texto
