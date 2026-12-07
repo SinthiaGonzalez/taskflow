@@ -1,11 +1,6 @@
 // Pintado de la interfaz: convierte los datos en HTML a partir de la plantilla.
 
-const RAREZAS = {
-  1: 'Común',
-  2: 'Rara',
-  3: 'Épica',
-  4: 'Legendaria',
-};
+import { RAREZAS } from './tasks.js';
 
 const lista = document.getElementById('lista-misiones');
 const plantilla = document.getElementById('plantilla-mision');
