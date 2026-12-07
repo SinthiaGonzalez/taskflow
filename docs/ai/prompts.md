@@ -78,7 +78,45 @@ El CSS decorativo fue donde más falló la IA: arreglaba una cosa y rompía otra
 ## Técnicas
 
 ### Definir un rol
-<!-- Rellenar: prompt con rol ("Actúa como desarrolladora senior de frontend…") y su resultado -->
+Consiste en decirle a la IA quién debe ser. Probé este prompt en un chat nuevo de Claude, junto con el código de `normalizar()` y `buscarMisiones()`:
+
+```text
+Actúa como desarrolladora senior de frontend que revisa el código de una estudiante. Sé exigente pero clara. Dime lo que está bien y, como máximo, 3 mejoras, ordenadas por importancia y con su porqué. Responde en español y breve.
+```
+
+| Mejora propuesta | Al comprobarla en TaskFlow |
+|---|---|
+| **1. Evitar errores con datos vacíos** | El error existe, pero no es urgente: el buscador y el formulario siempre dan texto. Solo pasaría con datos guardados dañados |
+| **2. Buscar por palabras sueltas** | La más útil: hoy "cueva dragón" no encuentra "El dragón de la cueva". Con su código, sí |
+| **3. Dejar claro qué pasa con la ñ** | Cierto: "año" y "ano" se tratan igual |
+
+- **Resultado:** adoptó el rol y respetó el formato: puntos fuertes y tres mejoras ordenadas y razonadas. No fue tan breve como pedí.
+- **Aprendizaje:** el rol da una revisión crítica, pero la IA no veía el resto del proyecto. Por eso llamó urgente a algo que no lo es y mencionó React, que TaskFlow no usa.
 
 ### Few-shot prompting
-<!-- Rellenar: prompt con 2-3 ejemplos de entrada/salida (por ejemplo, mensajes de commit) y su resultado -->
+Consiste en dar ejemplos para que la IA deduzca el formato, sin explicarle las reglas. Usé tres commits reales de TaskFlow:
+
+```text
+Escribe el mensaje de commit siguiendo estos ejemplos. Responde solo con el mensaje.
+
+Cambio: Ahora se pueden buscar misiones escribiendo su título.
+Commit: feat: búsqueda de misiones por título
+
+Cambio: Se añadieron los archivos para publicar la web en Vercel.
+Commit: chore: añade la configuración de despliegue en Vercel
+
+Cambio: La plantilla de misiones ahora usa Tailwind, sin cambiar cómo funciona.
+Commit: refactor: migra la plantilla de misiones a Tailwind
+
+Cambio: En el móvil, el texto del buscador se veía cortado y ya se lee entero.
+Commit:
+```
+
+**Respuesta:**
+
+```text
+fix: evita que el texto del buscador se corte en el móvil
+```
+
+- **Resultado:** correcto. Usó `fix:`, que no aparecía en los ejemplos, y respondió solo con el mensaje.
+- **Aprendizaje:** tres ejemplos bastaron para que siguiera el formato sin explicarle qué es Conventional Commits.
