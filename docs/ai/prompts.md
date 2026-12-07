@@ -1,37 +1,79 @@
 # 💬 Prompts e ingeniería de prompts
 
-## Prompts reales usados en TaskFlow
+Prompts reales que usé con Claude durante TaskFlow (con la ortografía corregida). En algunos añado una **versión mejorada**: cómo lo pediría hoy, después de ver qué falló.
 
-### 1. Cambio visual con imagen de referencia
+## 1. Poner las reglas antes de empezar
+
+> "Me gustaría ir haciendo con tu ayuda las distintas fases del curso. Siempre pregúntame antes de hacer algo. La idea es terminarlo lo antes posible, pero siempre entendiendo todo lo que hago."
+
+- **Resultado:** la IA explicaba cada paso y esperaba mi visto bueno antes de seguir.
+- **Aprendizaje:** las reglas del primer mensaje marcan todo el proyecto.
+
+## 2. Definir cómo trabajar con ramas
+
+> "Además hay que trabajar una rama por cada tarea, ¿no? Eso también hay que definirlo antes de empezar a hacer código, y la estructura de carpetas también."
+
+- **Resultado:** acordamos el flujo que he seguido desde entonces: una rama por tarea (`feature/`, `fix/`, `docs/`, `chore/`), commits pequeños con Conventional Commits, Pull Request, fusionar y borrar la rama.
+- **Aprendizaje:** decidir la organización antes de programar evita mezclar trabajos. Lo comprobé cuando deshice unas imágenes que no tenían que ver con la rama en la que estaba.
+
+**Versión mejorada:**
+
+```text
+Vamos a trabajar en TaskFlow con Git. Reglas:
+- Una rama por tarea, siempre desde main actualizado: feature/, fix/, docs/ o chore/.
+- Commits pequeños, en español y con Conventional Commits.
+- No hagas commit ni push sin que yo te lo pida.
+- Los Pull Requests los abro y los fusiono yo.
+Antes de empezar cada tarea, dime qué rama usarías y por qué.
+```
+
+## 3. Preguntar el porqué
+
+> "¿Por qué esa rama y no otra?"
+
+- **Resultado:** la IA me explicó las opciones y elegí yo: `feature/maquetacion-html`.
+- **Aprendizaje:** una pregunta corta evita aceptar decisiones sin entenderlas.
+
+## 4. Limitar el alcance
+
 > "Ahora falta la sección nueva misión… tiene un fondo café, mira la imagen de referencia."
 
-- **Resultado:** la IA aplicó el fondo, pero también movió pestañas y cambió textos.
-- **Corrección:** "No tenías que mover nada de sitio, solo cambiar el fondo… eso era todo."
-- **Aprendizaje:** indicar el **alcance** del cambio (qué se toca y qué no).
+- **Resultado:** aplicó el fondo, pero también movió las pestañas y cambió textos. Tuve que corregirla: "No tenías que mover nada de sitio, solo cambiar el fondo."
+- **Aprendizaje:** hay que decir qué se cambia y también qué **no** se toca.
 
-### 2. Ajuste fino iterativo
-> "Creo que le falta más degradado a oscuro, ¿quizás al fondo?"
+**Versión mejorada:**
 
-- **Resultado:** bien a la primera; un cambio pequeño y concreto se entiende mejor.
-- **Aprendizaje:** las iteraciones cortas funcionan mejor que pedirlo todo de golpe.
+```text
+Cambia SOLO el fondo de la zona del formulario y la lista por el café de la imagen.
+No muevas nada, no cambies textos, tamaños ni bordes.
+Al terminar, dime qué líneas has tocado.
+```
 
-### 3. Especificación técnica pegada
-> Pegué una especificación con la barra como `.tabs::after`, la pestaña activa con `z-index: 3` y un triángulo debajo.
+## 5. Pedir la explicación antes que el código
 
-- **Resultado:** la especificación hablaba de un `div.riel` y una función `moverFlecha()` que no existían en mi código. La IA lo adaptó con pseudo-elementos y el atributo `aria-pressed`, sin JavaScript extra.
-- **Aprendizaje:** una especificación genérica hay que adaptarla al código real; conviene que la IA lea el proyecto antes de aplicarla.
+> "Comencemos con la búsqueda. ¿Qué harías exactamente? Explícame primero."
 
-### 4. Pedir que me guíe en vez de hacerlo
-> "Quiero hacerlo yo esta parte, así que guíame paso a paso qué tengo que hacer y dónde."
+- **Resultado:** recibí el comportamiento, los archivos que cambiarían y dónde iría el campo antes de que se escribiera una línea. Repetí el método con el filtro por rareza, las validaciones y la edición.
+- **Aprendizaje:** aprobar un plan es más rápido que corregir código ya hecho.
 
-- **Resultado:** instrucciones paso a paso para conectar Vercel y crear `vercel.json`.
-- **Aprendizaje:** la IA sirve como profesor, no solo como ejecutor.
+## 6. Cuestionar lo que hace la IA
 
-### 5. Revisión global
-> "Revisa todos los cambios que realicé en el proyecto y dime qué parte nos falta para desplegar la aplicación."
+> "El input actual acepta un máximo de letras y no me deja hacer más como para que esa validación funcione, así que no sé si es necesaria. Dime cómo probar cada validación."
 
-- **Resultado:** una lista de lo que faltaba (configuración del build, README, capturas).
-- **Aprendizaje:** pedir revisiones de estado ayuda a no olvidar pasos.
+- **Resultado:** era cierto: el `maxlength` del HTML impide llegar a la validación del JavaScript. La probé desde la consola y entendí para qué sirve: lo del HTML se puede quitar con F12.
+- **Aprendizaje:** probar lo que entrega la IA y preguntar cuando algo no cuadra.
+
+## Con y sin IA: los estilos CSS
+
+El CSS decorativo fue donde más falló la IA: arreglaba una cosa y rompía otra. Llegué a decirle: "La parte decorativa la quiero hacer yo."
+
+| | Con IA | A mano |
+|---|---|---|
+| **Pergamino del formulario** | Quedaba aplastado | Ajusté yo las medidas hasta que quedó bien |
+| **Dónde va cada borde** | No entendía cómo debían superponerse los marcos | Yo veía el resultado y sabía qué buscaba |
+| **Piezas nuevas** (scroll dorado, riel, botón biselado) | Rápida, si le daba las imágenes | Habría tardado mucho más |
+
+**Conclusión:** la IA es rápida para construir piezas nuevas, pero para el ajuste visual fino funciona mejor mi ojo. Lo mejor fue combinar las dos cosas.
 
 ## Técnicas
 
@@ -39,7 +81,4 @@
 <!-- Rellenar: prompt con rol ("Actúa como desarrolladora senior de frontend…") y su resultado -->
 
 ### Few-shot prompting
-<!-- Rellenar: prompt con 2-3 ejemplos de entrada/salida (por ejemplo, mensajes de commit o nombres de misiones) y su resultado -->
-
-### Problema resuelto con y sin IA
-<!-- Rellenar: mismo problema resuelto primero sin IA y luego con IA. Comparar tiempo, calidad y qué aprendí -->
+<!-- Rellenar: prompt con 2-3 ejemplos de entrada/salida (por ejemplo, mensajes de commit) y su resultado -->

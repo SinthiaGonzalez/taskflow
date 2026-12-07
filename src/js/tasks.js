@@ -4,7 +4,15 @@
 
 const TITULO_MINIMO = 3;
 const TITULO_MAXIMO = 100;
-const PRIORIDADES = [1, 2, 3, 4];
+
+export const RAREZAS = {
+  1: 'Común',
+  2: 'Rara',
+  3: 'Épica',
+  4: 'Legendaria',
+};
+
+const PRIORIDADES = Object.keys(RAREZAS).map(Number);
 
 /**
  * Comprueba si los datos de una misión son correctos antes de crearla o editarla.
@@ -31,7 +39,7 @@ export function validarMision(misiones, titulo, prioridad, idEditada = null) {
       (mision) =>
         mision.id !== idEditada &&
         !mision.completada &&
-        mision.titulo.toLowerCase() === limpio.toLowerCase()
+        normalizar(mision.titulo) === normalizar(limpio)
     );
   if (repetida) return 'Ya tienes una misión pendiente con ese título.';
 
