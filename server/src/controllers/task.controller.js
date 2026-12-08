@@ -18,3 +18,7 @@ export function crearTarea(req, res) {
   const tarea = taskService.crearTarea({ titulo: titulo.trim(), prioridad });
   res.status(201).json(tarea);
 }
+export function eliminarTarea(req, res) {
+  taskService.eliminarTarea(req.params.id);
+  res.status(204).send();
+}

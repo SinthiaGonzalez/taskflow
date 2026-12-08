@@ -24,3 +24,12 @@ export function crearTarea({ titulo, prioridad }) {
   return tarea;
 }
 
+export function eliminarTarea(id) {
+  const indice = tareas.findIndex((tarea) => tarea.id === id);
+
+  if (indice === -1) {
+    throw new Error('NOT_FOUND');
+  }
+
+  tareas.splice(indice, 1);
+}
