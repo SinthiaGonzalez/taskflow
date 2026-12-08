@@ -33,3 +33,14 @@ export function eliminarTarea(id) {
 
   tareas.splice(indice, 1);
 }
+
+export function actualizarTarea(id, cambios) {
+  const tarea = tareas.find((tarea) => tarea.id === id);
+
+  if (!tarea) {
+    throw new Error('NOT_FOUND');
+  }
+
+  Object.assign(tarea, cambios);
+  return tarea;
+}
