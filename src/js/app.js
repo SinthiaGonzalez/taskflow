@@ -1,10 +1,6 @@
 // Punto de entrada: guarda el estado, escucha los eventos y conecta la lógica con la interfaz.
 import {
   validarMision,
-  crearMision,
-  editarMision,
-  alternarCompletada,
-  eliminarMision,
   filtrarMisiones,
   filtrarPorRareza,
   buscarMisiones,
@@ -15,17 +11,23 @@ import {
   renderizarEstadisticas,
   marcarFiltroActivo,
   prepararFormulario,
+  mostrarAviso,
+  marcarCargando,
 } from './ui.js';
-import { cargarMisiones, guardarMisiones } from './storage.js';
+import * as api from '../api/client.js';
 
 const MENSAJES_VACIO = {
   todas: 'Tu diario está vacío. ¡Añade tu primera misión!',
   pendientes: '¡Ninguna misión pendiente! Buen trabajo.',
   completadas: 'Aún no has completado ninguna misión.',
   busqueda: 'Ninguna misión coincide con lo que buscas.',
+  cargando: 'Cargando misiones...',
+  error: 'No se han podido cargar las misiones. Recarga la página para intentarlo otra vez.',
 };
 
-let misiones = cargarMisiones();
+let misiones = [];
+let cargada = false; // true cuando ya han llegado las misiones de la API
+let ocupada = false; // true mientras se espera una respuesta de la API
 let filtro = 'todas';
 let rareza = 'todas';
 let busqueda = '';
@@ -50,7 +52,8 @@ function renderizar() {
   const visibles = buscarMisiones(filtrarPorRareza(filtradas, rareza), busqueda);
 
   let mensaje = MENSAJES_VACIO[filtro];
-  if (misiones.length === 0) mensaje = MENSAJES_VACIO.todas;
+  if (!cargada) mensaje = ocupada ? MENSAJES_VACIO.cargando : MENSAJES_VACIO.error;
+  else if (misiones.length === 0) mensaje = MENSAJES_VACIO.todas;
   else if (filtradas.length > 0) mensaje = MENSAJES_VACIO.busqueda;
 
   renderizarMisiones(visibles, mensaje);
@@ -59,14 +62,64 @@ function renderizar() {
 }
 
 /**
- * Sustituye las misiones por unas nuevas, las guarda y vuelve a pintar.
- * Todos los cambios pasan por aquí, así que se guardan siempre.
- * @param {Array} nuevasMisiones
+ * Hace una operación con la API y avisa de si está en curso, ha salido bien o ha fallado.
+ * Todos los cambios pasan por aquí. Solo se hace una operación a la vez.
+ * @param {Function} operacion - Función asíncrona que llama a la API y devuelve la lista nueva.
+ * @param {string} mensajeExito - Aviso para cuando sale bien.
+ * @returns {Promise<boolean>} true si ha salido bien.
  */
-function actualizar(nuevasMisiones) {
-  misiones = nuevasMisiones;
-  guardarMisiones(misiones);
+async function ejecutar(operacion, mensajeExito) {
+  if (ocupada) {
+    renderizar(); // deshace lo que se haya marcado en la pantalla
+    return false;
+  }
+
+  ocupada = true;
+  marcarCargando(true);
+  mostrarAviso(cargada ? 'Guardando...' : '', 'carga');
+
+  let correcto = false;
+  try {
+    // Si la carga inicial falló, se repite antes de cambiar nada: así la lista está completa.
+    if (!cargada) {
+      misiones = await api.obtenerMisiones();
+      cargada = true;
+    }
+    misiones = await operacion();
+    correcto = true;
+    mostrarAviso(mensajeExito, 'exito');
+  } catch (error) {
+    console.error(error);
+    mostrarAviso(error.message, 'error');
+  }
+
+  ocupada = false;
+  marcarCargando(false);
   renderizar();
+  return correcto;
+}
+
+/**
+ * Pide las misiones a la API y las muestra.
+ */
+async function cargar() {
+  const carga = ejecutar(() => misiones, '');
+  renderizar(); // mientras llegan, se ve "Cargando misiones..."
+  await carga;
+}
+
+/**
+ * Cambia una misión en la API.
+ * @param {string} id
+ * @param {object} cambios - Solo los datos que cambian.
+ * @param {string} mensajeExito
+ * @returns {Promise<boolean>}
+ */
+function cambiarMision(id, cambios, mensajeExito) {
+  return ejecutar(async () => {
+    const nueva = await api.actualizarMision(id, cambios);
+    return misiones.map((mision) => (mision.id === id ? nueva : mision));
+  }, mensajeExito);
 }
 
 /**
@@ -85,6 +138,8 @@ function validarFormulario() {
  * @param {string} id
  */
 function empezarEdicion(id) {
+  if (ocupada) return;
+
   idEditada = id;
   prepararFormulario(misiones.find((mision) => mision.id === id));
   campoTitulo.focus();
@@ -109,7 +164,7 @@ botonAnadir.addEventListener('click', validarFormulario);
 campoTitulo.addEventListener('input', () => campoTitulo.setCustomValidity(''));
 
 // Crear una misión o guardar la que se está editando
-formulario.addEventListener('submit', (evento) => {
+formulario.addEventListener('submit', async (evento) => {
   evento.preventDefault();
 
   // Segunda comprobación, por si el formulario se envía sin pasar por el botón
@@ -118,11 +173,19 @@ formulario.addEventListener('submit', (evento) => {
     return;
   }
 
+  const datos = { titulo: campoTitulo.value.trim(), prioridad: Number(campoPrioridad.value) };
+
   if (idEditada) {
-    actualizar(editarMision(misiones, idEditada, campoTitulo.value, campoPrioridad.value));
-    terminarEdicion();
+    const guardada = await cambiarMision(idEditada, datos, 'Misión guardada');
+    if (guardada && idEditada) terminarEdicion();
     return;
   }
+
+  const creada = await ejecutar(
+    async () => [...misiones, await api.crearMision(datos)],
+    '¡Misión añadida!'
+  );
+  if (!creada) return; // el título se queda escrito para poder intentarlo otra vez
 
   // Una misión nueva está pendiente: si estamos viendo las completadas, no se vería.
   if (filtro === 'completadas') filtro = 'todas';
@@ -133,7 +196,7 @@ formulario.addEventListener('submit', (evento) => {
   busqueda = '';
   campoBusqueda.value = '';
 
-  actualizar([...misiones, crearMision(campoTitulo.value, campoPrioridad.value)]);
+  renderizar();
   prepararFormulario(null);
   campoTitulo.focus();
 });
@@ -151,11 +214,16 @@ formulario.addEventListener('keydown', (evento) => {
 });
 
 // Completar una misión (delegación de eventos: un solo escuchador para toda la lista)
-lista.addEventListener('change', (evento) => {
+lista.addEventListener('change', async (evento) => {
   if (!evento.target.matches('.mision-check')) return;
 
   const id = evento.target.closest('.mision').dataset.id;
-  actualizar(alternarCompletada(misiones, id));
+  const completada = evento.target.checked;
+  await cambiarMision(
+    id,
+    { completada },
+    completada ? '¡Misión completada!' : 'La misión vuelve a estar pendiente'
+  );
 
   // Al repintar, la casilla es nueva: le devolvemos el foco para no perderlo con el teclado.
   // Si el filtro la ha ocultado, el foco pasa al filtro activo.
@@ -168,12 +236,17 @@ lista.addEventListener('change', (evento) => {
 });
 
 // Eliminar una misión
-lista.addEventListener('click', (evento) => {
+lista.addEventListener('click', async (evento) => {
   const boton = evento.target.closest('.mision-eliminar');
   if (!boton) return;
 
   const id = boton.closest('.mision').dataset.id;
-  actualizar(eliminarMision(misiones, id));
+  const eliminada = await ejecutar(async () => {
+    await api.eliminarMision(id);
+    return misiones.filter((mision) => mision.id !== id);
+  }, 'Misión eliminada');
+  if (!eliminada) return;
+
   if (id === idEditada) terminarEdicion(); // no se puede guardar una misión que ya no existe
   campoTitulo.focus();
 });
@@ -199,4 +272,4 @@ campoBusqueda.addEventListener('input', () => {
   renderizar();
 });
 
-renderizar();
+cargar();

@@ -375,6 +375,10 @@
             </button>
         </li>
     </template>
+    <!-- Avisos de la API: guardando, éxito o error. El JS pone el texto; vacío, no se ve -->
+    <p id="aviso" role="status"
+        class="pointer-events-none fixed inset-x-4 bottom-4 z-50 mx-auto max-w-sm rounded-md border-2 border-oro bg-pergamino px-4 py-2 text-center font-semibold text-tinta shadow-panel empty:opacity-0 data-[tipo=error]:border-peligro data-[tipo=error]:text-peligro"></p>
+
     <script type="module" src="src/js/app.js"></script>
 </body>
 
