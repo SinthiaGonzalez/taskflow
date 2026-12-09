@@ -22,6 +22,33 @@ const iconoGuardar = document.getElementById('icono-guardar');
 const textoGuardar = document.getElementById('texto-guardar');
 const botonCancelar = document.getElementById('cancelar-edicion');
 const contadores = document.querySelectorAll('[data-contador]');
+const aviso = document.getElementById('aviso');
+
+const DURACION_AVISO = { exito: 3000, error: 6000 }; // milisegundos
+let temporizadorAviso;
+
+/**
+ * Muestra un aviso en la parte de abajo. Los de éxito y error desaparecen solos.
+ * @param {string} texto - Con un texto vacío, el aviso se oculta.
+ * @param {'carga'|'exito'|'error'} tipo
+ */
+export function mostrarAviso(texto, tipo) {
+  clearTimeout(temporizadorAviso);
+  aviso.textContent = texto;
+  aviso.dataset.tipo = tipo;
+
+  if (DURACION_AVISO[tipo]) {
+    temporizadorAviso = setTimeout(() => (aviso.textContent = ''), DURACION_AVISO[tipo]);
+  }
+}
+
+/**
+ * Indica a los lectores de pantalla que la lista se está actualizando.
+ * @param {boolean} cargando
+ */
+export function marcarCargando(cargando) {
+  lista.setAttribute('aria-busy', String(cargando));
+}
 
 /**
  * Pinta la lista de misiones. Si está vacía, muestra el mensaje indicado.

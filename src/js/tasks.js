@@ -47,60 +47,6 @@ export function validarMision(misiones, titulo, prioridad, idEditada = null) {
 }
 
 /**
- * Crea una misión nueva.
- * @param {string} titulo - Texto de la misión.
- * @param {number|string} prioridad - 1 Común, 2 Rara, 3 Épica, 4 Legendaria.
- * @returns {{id: string, titulo: string, completada: boolean, prioridad: number, creadaEn: string}}
- */
-export function crearMision(titulo, prioridad) {
-  return {
-    id: crypto.randomUUID(),
-    titulo: titulo.trim(),
-    completada: false,
-    prioridad: Number(prioridad),
-    creadaEn: new Date().toISOString(),
-  };
-}
-
-/**
- * Marca como completada una misión pendiente, o al revés.
- * @param {Array} misiones - Lista actual.
- * @param {string} id - Id de la misión que cambia.
- * @returns {Array} Lista nueva con esa misión cambiada.
- */
-export function alternarCompletada(misiones, id) {
-  return misiones.map((mision) =>
-    mision.id === id ? { ...mision, completada: !mision.completada } : mision
-  );
-}
-
-/**
- * Cambia el título y la rareza de una misión. El resto de sus datos se conserva.
- * @param {Array} misiones - Lista actual.
- * @param {string} id - Id de la misión que se edita.
- * @param {string} titulo - Título nuevo.
- * @param {number|string} prioridad - Rareza nueva.
- * @returns {Array} Lista nueva con esa misión cambiada.
- */
-export function editarMision(misiones, id, titulo, prioridad) {
-  return misiones.map((mision) =>
-    mision.id === id
-      ? { ...mision, titulo: titulo.trim(), prioridad: Number(prioridad) }
-      : mision
-  );
-}
-
-/**
- * Elimina una misión.
- * @param {Array} misiones - Lista actual.
- * @param {string} id - Id de la misión que se borra.
- * @returns {Array} Lista nueva sin esa misión.
- */
-export function eliminarMision(misiones, id) {
-  return misiones.filter((mision) => mision.id !== id);
-}
-
-/**
  * Devuelve solo las misiones que corresponden al filtro.
  * @param {Array} misiones - Lista completa.
  * @param {'todas'|'pendientes'|'completadas'} filtro
