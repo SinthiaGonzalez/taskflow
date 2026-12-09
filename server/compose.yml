@@ -1,0 +1,19 @@
+name: taskflow
+
+services:
+  api:
+    build: .
+    init: true
+    restart: unless-stopped
+    environment:
+      PORT: 3000
+    mem_limit: 256m
+
+  tunel:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run
+    restart: unless-stopped
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Falta TUNNEL_TOKEN en el archivo .env}
+    depends_on:
+      - api
