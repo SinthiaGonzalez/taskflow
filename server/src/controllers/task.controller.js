@@ -1,11 +1,17 @@
 import * as taskService from '../services/task.service.js';
 
-const ERROR_TITULO = 'El título debe tener entre 1 y 100 caracteres';
+const TITULO_MINIMO = 3;
+const TITULO_MAXIMO = 100;
+
+const ERROR_TITULO = `El título debe tener entre ${TITULO_MINIMO} y ${TITULO_MAXIMO} caracteres`;
 const ERROR_PRIORIDAD = 'La prioridad debe ser un número del 1 al 4';
 const ERROR_COMPLETADA = 'El campo completada debe ser true o false';
 
 function esTituloValido(titulo) {
-  return typeof titulo === 'string' && titulo.trim() !== '' && titulo.trim().length <= 100;
+  if (typeof titulo !== 'string') return false;
+
+  const { length } = titulo.trim();
+  return length >= TITULO_MINIMO && length <= TITULO_MAXIMO;
 }
 
 function esPrioridadValida(prioridad) {

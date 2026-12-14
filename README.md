@@ -15,7 +15,7 @@ TaskFlow es una aplicación web para gestionar tareas con temática RPG. Cada ta
 
 🔗 **Demo en vivo:** [taskflow-bice-nine.vercel.app](https://taskflow-bice-nine.vercel.app/)
 
-🔌 **API:** [api-taskflow.sinthiagonzalez.com/api/v1/tasks](https://api-taskflow.sinthiagonzalez.com/api/v1/tasks)
+🔌 **API:** [api-taskflow.sinthiagonzalez.com/api/v1/tasks](https://api-taskflow.sinthiagonzalez.com/api/v1/tasks) · [documentación con Swagger](https://api-taskflow.sinthiagonzalez.com/api-docs)
 
 | Escritorio | Móvil |
 |---|---|
@@ -29,7 +29,7 @@ TaskFlow es una aplicación web para gestionar tareas con temática RPG. Cada ta
 - **Rareza (prioridad):** cada misión es Común, Rara, Épica o Legendaria; las épicas y legendarias llevan marco dorado.
 - **Búsqueda:** encuentra misiones por su título mientras escribes, sin distinguir mayúsculas ni tildes.
 - **Filtros:** por estado (todas, pendientes o completadas, con el número de misiones en cada pestaña) y por rareza. Se pueden combinar con la búsqueda.
-- **Validaciones:** avisa si el título está vacío, es demasiado corto o largo, o repite el de una misión pendiente.
+- **Validaciones:** avisa si el título está vacío, es demasiado corto o largo, o repite el de una misión pendiente. La API aplica las mismas reglas.
 - **Estadísticas en tiempo real:** total, pendientes, completadas y un medallón con el porcentaje de progreso.
 - **Guardado en el servidor:** las misiones se guardan en la API, así que se ven desde cualquier dispositivo.
 - **Avisos:** la página indica si está cargando o guardando, si todo ha salido bien o si hay un error.
@@ -46,6 +46,7 @@ TaskFlow es una aplicación web para gestionar tareas con temática RPG. Cada ta
 | **Node.js + Express** | Servidor con la API REST de misiones |
 | **cors y dotenv** | Permitir las peticiones de la página y leer las variables de entorno |
 | **Postman** | Pruebas de la API |
+| **Swagger** | Documentación interactiva de la API |
 | **Docker + Oracle Cloud** | Despliegue de la API |
 | **Cloudflare Tunnel** | Dirección pública de la API, con HTTPS |
 | **Git + GitHub** | Control de versiones con ramas, Conventional Commits y Pull Requests |
@@ -119,6 +120,7 @@ taskflow/
 │   └── src/
 │       ├── index.js      ← arranca el servidor
 │       ├── config/       ← variables de entorno
+│       ├── docs/         ← descripción de la API para Swagger
 │       ├── routes/       ← direcciones de la API
 │       ├── controllers/  ← validan los datos y responden
 │       ├── services/     ← guardan y cambian las misiones
@@ -161,11 +163,13 @@ Son funciones por las que pasan las peticiones. Se usan en este orden:
 | `express.json()` | Convierte el JSON recibido en un objeto, disponible en `req.body` |
 | `manejarErrores` | Recoge los errores de las rutas y responde. Va el último |
 
-`manejarErrores` responde **404** si la misión no existe y **500** con cualquier otro error. En ese caso, los detalles solo se ven en la consola del servidor.
+`manejarErrores` responde **404** si la misión no existe, **409** si el título está repetido y **500** con cualquier otro error. En este último caso, los detalles solo se ven en la consola del servidor.
 
 ## 🔌 API
 
 Dirección base: `https://api-taskflow.sinthiagonzalez.com/api/v1/tasks`
+
+Las rutas también se pueden ver y probar en la [página de Swagger](https://api-taskflow.sinthiagonzalez.com/api-docs), en `/api-docs`.
 
 | Método | Ruta | Qué hace | Respuesta |
 |---|---|---|---|
@@ -186,7 +190,7 @@ Content-Type: application/json
 }
 ```
 
-El título debe tener entre 1 y 100 caracteres. La prioridad va del 1 (Común) al 4 (Legendaria).
+El título debe tener entre 3 y 100 caracteres y no puede repetir el de una misión pendiente, sin contar mayúsculas ni tildes. La prioridad va del 1 (Común) al 4 (Legendaria).
 
 Respuesta (`201 Created`):
 
@@ -227,6 +231,7 @@ Todos tienen el mismo formato:
 |---|---|
 | **400** | Los datos enviados no son válidos |
 | **404** | La misión no existe |
+| **409** | Ya hay una misión pendiente con ese título |
 | **500** | Error inesperado en el servidor |
 
 📚 **Más información:** [herramientas para trabajar con APIs](docs/backend-api.md) · [colección de Postman](docs/taskflow.postman_collection.json)
