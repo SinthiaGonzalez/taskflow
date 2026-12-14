@@ -7,7 +7,7 @@ Qué son Axios, Postman, Sentry y Swagger, para qué se usan y qué relación ti
 | **Axios** | Hacer peticiones a una API desde el código | No, usa `fetch` |
 | **Postman** | Probar una API sin tener una página | Sí |
 | **Sentry** | Enterarse de los errores de una aplicación publicada | No |
-| **Swagger** | Documentar una API | No |
+| **Swagger** | Documentar una API | Sí |
 
 ## Axios
 
@@ -79,7 +79,9 @@ paths:
           description: Lista de misiones
 ```
 
-**En TaskFlow:** no se usa. La API es pequeña, y sus rutas están explicadas en el [README](../README.md#-api).
+**En TaskFlow:** la página de Swagger está en [`/api-docs`](https://api-taskflow.sinthiagonzalez.com/api-docs). La crea el paquete `swagger-ui-express` a partir de [`openapi.js`](../server/src/docs/openapi.js), donde está la descripción de la API.
+
+Ese archivo se escribe a mano, así que hay que actualizarlo cuando cambia una ruta o una validación. Además, el botón **Try it out** hace peticiones reales: si se elimina una misión desde ahí, se elimina de verdad.
 
 ## En resumen
 
